@@ -70,8 +70,8 @@
           © {{ new Date().getFullYear() }} Yuktrix. All rights reserved.
         </p>
         <div class="flex gap-8 text-xs md:text-sm font-medium">
-          <a href="#" class="text-white/50 hover:text-[#db961f] transition-colors tracking-wide">Privacy Policy</a>
-          <a href="#" class="text-white/50 hover:text-[#db961f] transition-colors tracking-wide">Terms of Service</a>
+          <NuxtLink to="/privacy" class="text-white/50 hover:text-[#db961f] transition-colors tracking-wide">Privacy Policy</NuxtLink>
+          <NuxtLink to="/terms" class="text-white/50 hover:text-[#db961f] transition-colors tracking-wide">Terms of Service</NuxtLink>
         </div>
       </div>
     </div>

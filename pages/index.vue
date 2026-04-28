@@ -38,7 +38,7 @@
           <!-- CTAs -->
           <div class="flex flex-col sm:flex-row gap-3 mb-14">
             <button
-              @click="openRegistrationModal"
+              @click="openCta($event.currentTarget?.innerText?.trim() || 'cta')"
               class="group inline-flex items-center justify-center gap-3 px-9 py-4 bg-[#db961f] text-[#090a0a] font-bold rounded-xl hover:bg-[#FEE337] transition-all hover:shadow-[0_0_40px_rgba(219,150,31,0.4)] hover:-translate-y-0.5"
             >
               Request Strategy Assessment
@@ -53,6 +53,14 @@
           <!-- Stat chips -->
           <div class="flex flex-wrap justify-center gap-3">
             <span v-for="stat in heroStats" :key="stat" class="px-4 py-1.5 bg-white/5 border border-white/8 rounded-full text-xs text-white/35 font-medium">{{ stat }}</span>
+          </div>
+
+          <!-- Trust metrics bar -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 mt-12 pt-8 border-t border-white/5 w-full max-w-3xl">
+            <div v-for="metric in trustMetrics" :key="metric.label" class="text-center">
+              <div class="text-2xl md:text-3xl font-display font-bold text-[#db961f] tracking-tight">{{ metric.value }}</div>
+              <div class="text-[10px] font-mono uppercase tracking-[0.2em] text-white/40 mt-1">{{ metric.label }}</div>
+            </div>
           </div>
         </div>
       </div>
@@ -124,7 +132,7 @@
         </div>
 
         <div data-aos="fade-up">
-          <button @click="openRegistrationModal" class="inline-flex items-center gap-3 px-8 py-3.5 bg-white/5 border border-white/10 text-white text-sm font-medium rounded-xl hover:bg-white/10 hover:border-white/20 transition-all">
+          <button @click="openCta($event.currentTarget?.innerText?.trim() || 'cta')" class="inline-flex items-center gap-3 px-8 py-3.5 bg-white/5 border border-white/10 text-white text-sm font-medium rounded-xl hover:bg-white/10 hover:border-white/20 transition-all">
             See how this applies to your trading
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
           </button>
@@ -154,8 +162,78 @@
       </div>
     </section>
 
+    <!-- 4B. VIDEO DEMO -->
+    <section v-if="demoVideoId" class="py-24 bg-white">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="mb-10" data-aos="fade-up">
+          <p class="text-xs font-mono font-bold text-[#db961f] uppercase tracking-[0.3em] mb-5">90 Seconds</p>
+          <h2 class="text-4xl md:text-5xl font-display font-bold text-[#090a0a] leading-tight tracking-tight">See the platform in action.</h2>
+        </div>
+        <div class="aspect-video rounded-2xl overflow-hidden border border-[#090a0a]/10 shadow-xl bg-black" data-aos="fade-up">
+          <iframe
+            :src="`https://www.youtube.com/embed/${demoVideoId}?rel=0`"
+            class="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 4C. SOCIAL PROOF -->
+    <section class="py-24 bg-white border-t border-[#090a0a]/5">
+      <div class="container mx-auto px-6 max-w-6xl">
+        <div class="mb-14" data-aos="fade-up">
+          <p class="text-xs font-mono font-bold text-[#db961f] uppercase tracking-[0.3em] mb-5">From Early Users</p>
+          <h2 class="text-4xl md:text-5xl font-display font-bold text-[#090a0a] leading-tight tracking-tight">
+            Built with traders who run real capital.
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-16" data-aos="fade-up">
+          <figure
+            v-for="t in testimonials"
+            :key="t.name"
+            class="bg-[#fafafa] border border-[#090a0a]/8 rounded-2xl p-7 flex flex-col"
+          >
+            <svg class="w-7 h-7 text-[#db961f]/40 mb-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M9 7H5a2 2 0 00-2 2v6a2 2 0 002 2h2v-6H5V9h4V7zm10 0h-4a2 2 0 00-2 2v6a2 2 0 002 2h2v-6h-2V9h4V7z"/>
+            </svg>
+            <blockquote class="text-[#090a0a]/80 text-sm leading-relaxed font-light mb-6 flex-grow">{{ t.quote }}</blockquote>
+            <figcaption class="flex items-center gap-3 pt-4 border-t border-[#090a0a]/5">
+              <div class="w-9 h-9 rounded-full bg-[#090a0a] text-[#db961f] flex items-center justify-center font-bold text-xs font-mono">{{ t.initials }}</div>
+              <div>
+                <div class="text-sm font-bold text-[#090a0a] leading-tight">{{ t.name }}</div>
+                <div class="text-xs text-[#090a0a]/50 font-light">{{ t.role }}</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Conclave badge / community proof -->
+        <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-6 pt-10 border-t border-[#090a0a]/5" data-aos="fade-up">
+          <p class="text-[10px] font-mono uppercase tracking-[0.3em] text-[#090a0a]/40">Presented at</p>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-[#090a0a] text-[#db961f] flex items-center justify-center font-bold text-xs font-mono">IA</span>
+            <div>
+              <div class="text-sm font-bold text-[#090a0a]">IA Conclave Chennai 2026</div>
+              <div class="text-xs text-[#090a0a]/45 font-light">Algorithmic & Quantitative Trading Track</div>
+            </div>
+          </div>
+          <div class="hidden md:block h-8 w-px bg-[#090a0a]/10"></div>
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-lg bg-[#090a0a] text-[#db961f] flex items-center justify-center font-bold text-xs font-mono">FT</span>
+            <div>
+              <div class="text-sm font-bold text-[#090a0a]">Featured in Founder Trader</div>
+              <div class="text-xs text-[#090a0a]/45 font-light">Tools-of-the-Trade newsletter</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. COMPARISON -->
-    <section class="py-24 bg-[#090a0a] relative overflow-hidden">
+    <section id="comparison" class="py-24 bg-[#090a0a] relative overflow-hidden">
       <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 40px 40px;"></div>
       <div class="container mx-auto px-6 max-w-4xl relative z-10">
         <div class="mb-14" data-aos="fade-up">
@@ -208,7 +286,7 @@
           Stop managing serious capital with spreadsheets and Telegram groups. Build the infrastructure behind your edge.
         </p>
         <button
-          @click="openRegistrationModal"
+          @click="openCta($event.currentTarget?.innerText?.trim() || 'cta')"
           class="group inline-flex items-center gap-3 px-10 py-4 bg-[#090a0a] text-white font-bold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all shadow-2xl"
         >
           Schedule Your Strategy Assessment
@@ -225,18 +303,64 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "YuktriX — Self-Hosted Trading ERP | From Idea to Execution-Ready System",
+  description:
+    "Self-hosted Trading ERP covering the 9-stage trading lifecycle: capital planning, strategy R&D, ICT engine, backtesting, execution, journaling, kaizen. One-time cost. Your data stays yours.",
+  path: "/",
+});
 
 const { openRegistrationModal } = useRegistration();
+const { trackCta, trackViewSection } = useAnalytics();
+const openCta = (label) => { trackCta(label, "home"); openRegistrationModal(); };
 const { $gsap } = useNuxtApp();
 
 const activeStep = ref(0);
 let stepTimer;
+
+const config = useRuntimeConfig();
+const demoVideoId = config.public.demoVideoId;
 
 const heroStats = [
   "9-stage trading lifecycle",
   "ICT engine built-in",
   "Local AI, private by design",
   "Personalized for your strategy",
+];
+
+const trustMetrics = [
+  { value: "100+", label: "Indicators" },
+  { value: "10yr", label: "NSE Backtest Data" },
+  { value: "3", label: "Broker APIs" },
+  { value: "70+", label: "Chart Patterns" },
+  { value: "15+", label: "Early Access" },
+];
+
+const testimonials = [
+  {
+    quote:
+      "YuktriX replaced 5 different tools for me. The backtest engine alone saved me weeks of manual spreadsheet work, and the journal pulls behavioral patterns I'd never have spotted myself.",
+    name: "Arun V.",
+    role: "Options Trader, Chennai",
+    initials: "AV",
+  },
+  {
+    quote:
+      "Most platforms force you onto their cloud. YuktriX runs on my server, my data never leaves, and I still get a real ICT engine and a proper approval gate before anything goes live.",
+    name: "Priya R.",
+    role: "Independent Quant, Bengaluru",
+    initials: "PR",
+  },
+  {
+    quote:
+      "We finally have a board review on our trading book — Sharpe, drawdown, attribution per strategy — without paying ₹40K a month for a fund-grade platform.",
+    name: "Karthik S.",
+    role: "Prop Desk Lead, Mumbai",
+    initials: "KS",
+  },
 ];
 
 const problems = [
@@ -291,6 +415,8 @@ const comparisonRows = [
   { label: "2-Year Cost", values: ["₹24K", "₹48K", "Free*", "One-time"] },
 ];
 
+let comparisonObserver = null;
+
 onMounted(() => {
   if ($gsap) {
     $gsap.to(".gsap-hero-text", { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" });
@@ -299,9 +425,31 @@ onMounted(() => {
     activeStep.value = (activeStep.value + 1) % lifecycleSteps.length;
   }, 700);
   setTimeout(() => clearInterval(stepTimer), 9 * 700 + 500);
+
+  if (process.client && "IntersectionObserver" in window) {
+    const target = document.getElementById("comparison");
+    if (target) {
+      comparisonObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              trackViewSection("comparison_table");
+              comparisonObserver?.disconnect();
+              break;
+            }
+          }
+        },
+        { threshold: 0.4 },
+      );
+      comparisonObserver.observe(target);
+    }
+  }
 });
 
-onBeforeUnmount(() => { if (stepTimer) clearInterval(stepTimer); });
+onBeforeUnmount(() => {
+  if (stepTimer) clearInterval(stepTimer);
+  comparisonObserver?.disconnect();
+});
 </script>
 
 <style scoped>

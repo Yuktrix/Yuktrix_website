@@ -34,7 +34,7 @@
         <div class="flex flex-col md:flex-row justify-between items-end mb-14 gap-6" data-aos="fade-up">
           <div>
             <h2 class="text-3xl md:text-4xl font-display font-bold text-[#090a0a] tracking-tight">Choose Your Starting Point</h2>
-            <p class="text-[#090a0a]/50 mt-2 font-light">Not sure where you are? <button @click="openRegistrationModal" class="text-[#db961f] font-semibold hover:underline">Schedule a free 15-min call</button> — we'll tell you.</p>
+            <p class="text-[#090a0a]/50 mt-2 font-light">Not sure where you are? <button @click="openCta('Schedule a free 15-min call')" class="text-[#db961f] font-semibold hover:underline">Schedule a free 15-min call</button> — we'll tell you.</p>
           </div>
           <div class="text-xs font-mono text-[#090a0a]/30 uppercase tracking-widest font-semibold">5 Engagement Types</div>
         </div>
@@ -97,7 +97,7 @@
             <p class="text-white/40 text-sm font-light">We'll evaluate your setup and recommend the right starting point.</p>
           </div>
           <button
-            @click="openRegistrationModal(activePlan)"
+            @click="openCta('Schedule Strategy Assessment - ' + activePlan)"
             class="group relative inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#db961f] text-[#090a0a] font-bold rounded-xl hover:bg-[#FEE337] transition-all shadow-lg shrink-0 relative z-10"
           >
             Schedule Strategy Assessment
@@ -149,10 +149,10 @@
           Schedule a free 15-minute assessment call. We'll listen to where you are, and tell you exactly where to start — no sales pitch.
         </p>
         <button
-          @click="openRegistrationModal"
+          @click="openCta('Schedule Strategy Assessment')"
           class="group inline-flex items-center justify-center gap-3 px-12 py-5 bg-[#090a0a] text-white font-bold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all shadow-2xl text-lg"
         >
-          Schedule Free Assessment Call
+          Schedule Strategy Assessment
           <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </button>
         <p class="mt-8 text-xs text-[#090a0a]/30 uppercase tracking-[0.3em]">No signals. No tips. No guaranteed returns.</p>
@@ -166,8 +166,19 @@
 <script setup>
 import { ref, onMounted } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "Engagements & Pricing — YuktriX Trading ERP",
+  description:
+    "Five engagement tiers for serious traders: Strategy Assessment (₹25K), Strategy Build (₹1L), Full System Build, Self-Hosted Deployment, and Continuous Improvement Retainer.",
+  path: "/services",
+});
 
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "services"); openRegistrationModal(); };
 const activePlan = ref("foundation");
 
 const plans = [

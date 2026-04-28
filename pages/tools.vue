@@ -119,7 +119,7 @@
         </div>
 
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <button @click="openRegistrationModal" class="group inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#090a0a] text-white font-bold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all shadow-xl">
+          <button @click="openCta('Schedule Strategy Assessment')" class="group inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#090a0a] text-white font-bold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all shadow-xl">
             See the Platform in Action
             <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
@@ -136,7 +136,19 @@
 
 <script setup>
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "Platform — The YuktriX Intelligence Stack | Modules & Capabilities",
+  description:
+    "Inside the YuktriX platform: AI Learning, Research, Strategy Builder with native ICT engine, Execution layer, and Developer/Quant tools. 70+ patterns, 10+ years of NSE data.",
+  path: "/tools",
+});
+
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "platform"); openRegistrationModal(); };
 
 const stats = [
   { value: "70+", label: "Chart Patterns" },

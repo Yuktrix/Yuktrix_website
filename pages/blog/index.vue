@@ -41,6 +41,39 @@
     =========================================== -->
     <main class="flex-grow container mx-auto px-6 py-16 w-full space-y-12 relative z-20 bg-[#cdcfd1] -mt-16 rounded-t-[3rem] shadow-[0_-20px_50px_rgba(0,0,0,0.2)]">
 
+      <!-- Newsletter capture -->
+      <section class="bg-[#090a0a] rounded-2xl p-6 md:p-8 border border-[#090a0a]/10 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-5" data-aos="fade-up">
+        <div class="flex-1">
+          <p class="text-[10px] font-mono uppercase tracking-[0.3em] text-[#db961f] mb-2">Quant Research Weekly</p>
+          <h3 class="text-lg md:text-xl font-bold text-white leading-snug">Get our quant research weekly — no spam, unsubscribe anytime.</h3>
+        </div>
+        <form @submit.prevent="subscribeNewsletter" class="flex flex-col sm:flex-row gap-2 w-full md:w-auto md:min-w-[420px]">
+          <input
+            v-model="newsletterEmail"
+            type="email"
+            required
+            placeholder="you@firm.com"
+            class="flex-1 px-4 py-3 rounded-xl bg-white/8 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#db961f] text-sm"
+          />
+          <button
+            type="submit"
+            :disabled="newsletterStatus === 'submitting'"
+            class="px-5 py-3 bg-[#db961f] text-[#090a0a] font-bold rounded-xl hover:bg-[#FEE337] transition-all disabled:opacity-60 text-sm whitespace-nowrap"
+          >
+            <span v-if="newsletterStatus !== 'ok'">Subscribe</span>
+            <span v-else>✓ Subscribed</span>
+          </button>
+        </form>
+      </section>
+      <p v-if="newsletterStatus === 'error'" class="text-red-600 text-xs -mt-8">Something went wrong. Try again or email ceo@yuktrix.org.</p>
+
+      <div class="flex justify-end -mt-4">
+        <a href="/rss.xml" class="text-[10px] font-mono uppercase tracking-[0.3em] text-[#090a0a]/40 hover:text-[#db961f] inline-flex items-center gap-2">
+          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3a16 16 0 0116 16h-3A13 13 0 005 6V3zm0 7a9 9 0 019 9h-3a6 6 0 00-6-6v-3zm2 9a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          RSS Feed
+        </a>
+      </div>
+
       <!-- Philosophy Context Block -->
       <section class="bg-white/50 backdrop-blur-md rounded-2xl p-8 border-l-4 border-[#db961f] shadow-lg border-y border-r border-white/40" data-aos="fade-up">
         <h2 class="text-xl font-bold text-[#090a0a] mb-3 uppercase tracking-wider">Philosophy: Systems Over Signals</h2>
@@ -289,8 +322,8 @@
         <div class="absolute right-0 top-0 w-64 h-64 bg-[#db961f]/10 blur-[60px] rounded-full pointer-events-none"></div>
         <h2 class="text-3xl md:text-4xl font-display font-bold text-white mb-4 relative z-10 uppercase tracking-tighter">Ready to Build?</h2>
         <p class="text-white/70 mb-8 max-w-2xl mx-auto text-lg relative z-10">If you are seeking structured trading implementation beyond research reading.</p>
-        <button @click="openRegistrationModal" class="bg-[#db961f] text-[#090a0a] px-10 py-4 rounded-full hover:bg-white transition-colors shadow-[0_0_20px_rgba(219,150,31,0.3)] font-bold tracking-widest uppercase text-sm relative z-10">
-          Book a Strategy Consultation
+        <button @click="openCta('Schedule Strategy Assessment')" class="bg-[#db961f] text-[#090a0a] px-10 py-4 rounded-full hover:bg-white transition-colors shadow-[0_0_20px_rgba(219,150,31,0.3)] font-bold tracking-widest uppercase text-sm relative z-10">
+          Schedule Strategy Assessment
         </button>
       </section>
 
@@ -316,7 +349,50 @@
 <script setup>
 import { ref, computed } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "Research Blog — Systemized Trading & Quantitative Intelligence | YuktriX",
+  description:
+    "Structured research from the YuktriX team on systemized trading, quantitative validation, market structure, ICT, regime detection, and execution.",
+  path: "/blog",
+});
+
 const { openRegistrationModal } = useRegistration();
+const { trackCta, track } = useAnalytics();
+const openCta = (label) => { trackCta(label, "blog"); openRegistrationModal(); };
+
+const newsletterEmail = ref("");
+const newsletterStatus = ref("");
+const subscribeNewsletter = async () => {
+  const email = newsletterEmail.value.trim();
+  if (!email) return;
+  newsletterStatus.value = "submitting";
+  try {
+    track("newsletter_signup", { event_category: "lead", source: "blog" });
+    await fetch("/.netlify/functions/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        name: "Newsletter Subscriber",
+        email,
+        phone: "Not provided",
+        represent: "Newsletter",
+        approach: "Newsletter",
+        objective: "Blog newsletter signup",
+        lookingFor: "Newsletter",
+        build: "Newsletter",
+        pageUrl: process.client ? window.location.href : "",
+        userAgent: process.client ? navigator.userAgent : "",
+      }).toString(),
+    });
+    newsletterStatus.value = "ok";
+    newsletterEmail.value = "";
+  } catch (e) {
+    newsletterStatus.value = "error";
+  }
+};
 
 const isModalOpen = ref(false);
 const activeCategoryIndex = ref(0);

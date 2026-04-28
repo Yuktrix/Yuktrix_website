@@ -44,6 +44,7 @@
                 type="text"
                 required
                 placeholder="Full Name *"
+                @focus="onFieldFocus('name')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] placeholder-[#090a0a]/30 focus:outline-none focus:border-[#db961f] transition-all text-sm"
               />
               <input
@@ -51,6 +52,7 @@
                 type="email"
                 required
                 placeholder="Email Address *"
+                @focus="onFieldFocus('email')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] placeholder-[#090a0a]/30 focus:outline-none focus:border-[#db961f] transition-all text-sm"
               />
               <input
@@ -58,6 +60,7 @@
                 type="tel"
                 required
                 placeholder="WhatsApp Number *"
+                @focus="onFieldFocus('phone')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] placeholder-[#090a0a]/30 focus:outline-none focus:border-[#db961f] transition-all text-sm"
               />
             </div>
@@ -68,6 +71,7 @@
               <select
                 v-model="formData.represent"
                 required
+                @focus="onFieldFocus('represent')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] focus:outline-none focus:border-[#db961f] transition-all text-sm appearance-none cursor-pointer"
               >
                 <option value="" disabled>Select your profile</option>
@@ -85,6 +89,7 @@
               <select
                 v-model="formData.approach"
                 required
+                @focus="onFieldFocus('approach')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] focus:outline-none focus:border-[#db961f] transition-all text-sm appearance-none cursor-pointer"
               >
                 <option value="" disabled>Select current stage</option>
@@ -101,6 +106,7 @@
                 v-model="formData.objective"
                 rows="3"
                 placeholder="Briefly describe your current setup, strategies, or what you're working with..."
+                @focus="onFieldFocus('objective')"
                 class="w-full px-4 py-3.5 bg-white border border-[#090a0a]/10 rounded-xl text-[#090a0a] placeholder-[#090a0a]/25 focus:outline-none focus:border-[#db961f] transition-all resize-none text-sm"
               ></textarea>
             </div>
@@ -152,14 +158,47 @@
           </form>
 
           <!-- Success -->
-          <div v-if="showSuccessMessage" class="flex flex-col items-center justify-center py-14 text-center">
-            <div class="w-20 h-20 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center mb-6">
-              <svg class="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div v-if="showSuccessMessage" class="flex flex-col items-center py-8 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-green-50 border border-green-200 flex items-center justify-center mb-5">
+              <svg class="w-8 h-8 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 class="text-2xl font-display font-bold text-[#090a0a] mb-3 tracking-tight">Request Received</h3>
-            <p class="text-[#090a0a]/55 text-sm font-light max-w-xs leading-relaxed">We'll review your setup and reach out within 24 hours to schedule your strategy assessment.</p>
+            <h3 class="text-2xl font-display font-bold text-[#090a0a] mb-2 tracking-tight">Request Received</h3>
+            <p class="text-[#090a0a]/55 text-sm font-light max-w-xs leading-relaxed mb-6">
+              We'll review your setup and reach out within 24 hours. Check your inbox for a confirmation email.
+            </p>
+
+            <div v-if="demoVideoId" class="w-full mb-5">
+              <p class="text-[10px] font-mono uppercase tracking-[0.25em] text-[#090a0a]/40 mb-2">While you wait — see the platform</p>
+              <div class="aspect-video w-full rounded-xl overflow-hidden border border-[#090a0a]/10 bg-black">
+                <iframe
+                  :src="`https://www.youtube.com/embed/${demoVideoId}?rel=0`"
+                  class="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2 w-full">
+              <NuxtLink
+                to="/blog"
+                class="flex-1 px-4 py-3 bg-[#090a0a] text-white text-sm font-bold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all text-center"
+                @click="closeModal"
+              >
+                Read our research
+              </NuxtLink>
+              <a
+                v-if="whatsappHref"
+                :href="whatsappHref"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex-1 px-4 py-3 bg-[#25D366] text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all text-center"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -168,10 +207,26 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, watch, computed } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useAnalytics } from "~/composables/useAnalytics";
 
 const { showModal, selectedPlan, closeRegistrationModal } = useRegistration();
+const { trackLead, trackFormFieldFocus, track } = useAnalytics();
+const runtimeConfig = useRuntimeConfig();
+const demoVideoId = computed(() => runtimeConfig.public.demoVideoId);
+const whatsappHref = computed(() => {
+  const num = runtimeConfig.public.whatsappNumber;
+  if (!num) return "";
+  return `https://wa.me/${num}?text=${encodeURIComponent("Hi, I just submitted a YuktriX strategy assessment request.")}`;
+});
+
+const focusedFields = new Set();
+const onFieldFocus = (field) => {
+  if (focusedFields.has(field)) return;
+  focusedFields.add(field);
+  trackFormFieldFocus(field);
+};
 
 const isSubmitting = ref(false);
 const showSuccessMessage = ref(false);
@@ -233,11 +288,20 @@ const handleSubmit = async () => {
 
     if (!response.ok) throw new Error("Network error");
 
+    trackLead({
+      event_label: formData.value.represent,
+      represent: formData.value.represent,
+      approach: formData.value.approach,
+      build: formData.value.build || "General Inquiry",
+      looking_for: formData.value.lookingFor.join(", "),
+    });
+
     showSuccessMessage.value = true;
     formData.value = { name: "", email: "", phone: "", represent: "", approach: "", objective: "", lookingFor: [], build: "" };
-    setTimeout(closeModal, 3500);
+    focusedFields.clear();
   } catch (error) {
     console.error("Submission error:", error);
+    track("form_error", { event_category: "form", error_message: String(error?.message || error) });
   } finally {
     isSubmitting.value = false;
   }

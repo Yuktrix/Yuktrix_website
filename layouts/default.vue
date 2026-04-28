@@ -6,5 +6,7 @@
       <slot />
     </main>
     <AppFooter />
+    <WhatsAppButton />
+    <ExitIntent />
   </div>
 </template>

@@ -38,7 +38,7 @@
 
       <!-- Action Area -->
       <div class="flex items-center gap-3 relative z-[160] shrink-0">
-        <button @click="openRegistrationModal" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-[#090a0a] bg-gradient-to-r from-[#db961f] to-[#FEE337] rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_rgba(219,150,31,0.2)]">
+        <button @click="onHeaderCta" class="hidden md:inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-[#090a0a] bg-gradient-to-r from-[#db961f] to-[#FEE337] rounded-full hover:scale-105 transition-transform shadow-[0_0_15px_rgba(219,150,31,0.2)]">
           Schedule Assessment
         </button>
         
@@ -100,10 +100,13 @@
 <script setup>
 import { ref, watch } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useAnalytics } from "~/composables/useAnalytics";
 import { useRoute } from "vue-router";
 
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
 const route = useRoute();
+const onHeaderCta = () => { trackCta("Schedule Assessment", "header"); openRegistrationModal(); };
 
 const navItems = [
   { label: "Home", to: "/" },

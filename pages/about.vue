@@ -165,7 +165,7 @@
               <p class="text-lg text-[#090a0a]/60 leading-relaxed mb-6 font-light">
                 Every engagement follows a defined methodology — not an ad hoc development process. Structure precedes automation, always.
               </p>
-              <button @click="openRegistrationModal" class="inline-flex items-center gap-3 px-8 py-4 bg-[#090a0a] text-white font-semibold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all">
+              <button @click="openCta('Schedule Strategy Assessment')" class="inline-flex items-center gap-3 px-8 py-4 bg-[#090a0a] text-white font-semibold rounded-xl hover:bg-[#db961f] hover:text-[#090a0a] transition-all">
                 Schedule a Strategy Assessment
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </button>
@@ -224,7 +224,19 @@
 
 <script setup>
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "About YuktriX — Trading System Architecture for Serious Capital",
+  description:
+    "We build self-hosted trading infrastructure for HNIs, prop desks, and disciplined independent traders. Our beliefs, methodology, and engineering principles.",
+  path: "/about",
+});
+
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "about"); openRegistrationModal(); };
 
 const beliefs = [
   { key: "Systems must precede automation.", desc: "No tool, bot, or algorithm is safe without a formally structured strategy behind it." },

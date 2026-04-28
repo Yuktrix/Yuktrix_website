@@ -52,7 +52,7 @@
               >learn, research, build, test,</strong
             >
             and <strong class="text-black font-semibold">execute</strong> with
-            clarity and confidence Simple. Powerful. Unified.
+            clarity and confidence. Simple. Powerful. Unified.
           </p>
         </div>
       </div>
@@ -392,10 +392,10 @@
           class="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
           <button
-            @click="openRegistrationModal"
+            @click="openCta('Schedule Strategy Assessment')"
             class="group relative bg-[#db961f] text-black px-10 py-4 rounded-full font-bold text-lg hover:bg-[#cdcfd1] hover:scale-105 transition-all shadow-[0_0_30px_rgba(255,215,0,0.2)] overflow-hidden"
           >
-            <span class="relative z-10"> Get Started For Free </span>
+            <span class="relative z-10"> Schedule Strategy Assessment </span>
             <div
               class="absolute inset-0 bg-[#cdcfd1]/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
             ></div>
@@ -409,10 +409,21 @@
 
 <script setup>
 import { useRegistration } from "~/composables/useRegistration";
-
-const { openRegistrationModal } = useRegistration();
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
 import { ref, onMounted } from "vue";
 import { gsap } from "gsap";
+
+useSeo({
+  title: "Platform Tour — The YuktriX Intelligence Stack",
+  description:
+    "Walk through the YuktriX platform: AI Learning, Research Intelligence, Strategy Builder, Execution Intelligence, and Developer/Quant tools. Built for serious traders.",
+  path: "/demo",
+});
+
+const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "demo"); openRegistrationModal(); };
 
 const heroText = ref(null);
 

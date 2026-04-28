@@ -58,10 +58,10 @@
               The strategy assessment is a conversation — not a sales pitch. Ask us anything.
             </p>
             <button
-              @click="openRegistrationModal"
+              @click="openCta('Schedule Strategy Assessment')"
               class="group inline-flex items-center justify-center gap-3 px-10 py-4 bg-[#db961f] text-[#090a0a] font-bold rounded-xl hover:bg-[#FEE337] transition-all relative z-10"
             >
-              Schedule a Free Assessment Call
+              Schedule Strategy Assessment
               <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
           </div>
@@ -77,8 +77,19 @@
 <script setup>
 import { ref } from "vue";
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
+
+useSeo({
+  title: "FAQ — YuktriX Trading ERP | Pricing, Brokers, Self-Hosting, ICT Engine",
+  description:
+    "Straight answers about YuktriX: what it is, supported brokers, the ICT engine, self-hosting, pricing, and how engagements work. No fluff.",
+  path: "/faq",
+});
 
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "faq"); openRegistrationModal(); };
 const openIndex = ref(null);
 
 const toggle = (i) => {
@@ -131,4 +142,22 @@ const faqs = [
     a: "If you manage meaningful capital and feel your trading lacks structure — it probably is for you. Schedule the assessment call (30–45 min). We'll tell you honestly whether we can help and what the right starting point is. There's no pressure to proceed.",
   },
 ];
+
+const stripHtml = (s) => s.replace(/<[^>]*>/g, "");
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: stripHtml(f.a) },
+        })),
+      }),
+    },
+  ],
+});
 </script>

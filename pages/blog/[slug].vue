@@ -164,7 +164,7 @@
               <p class="text-[#090a0a]/70 mb-8 text-lg max-w-xl mx-auto">
                 Transition from discretionary ideas to structured quantitative validation with Yuktrix.
               </p>
-              <button @click="openRegistrationModal" class="inline-flex items-center gap-3 bg-[#090a0a] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 hover:shadow-[0_10px_20px_rgba(9,10,10,0.2)] transition-all">
+              <button @click="openCta('Schedule Strategy Assessment')" class="inline-flex items-center gap-3 bg-[#090a0a] text-white px-8 py-4 rounded-full font-bold uppercase tracking-widest text-sm hover:scale-105 hover:shadow-[0_10px_20px_rgba(9,10,10,0.2)] transition-all">
                 Book a Consultation
                 <span class="text-[#db961f]">→</span>
               </button>
@@ -247,10 +247,14 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { useRegistration } from "~/composables/useRegistration";
+import { useSeo } from "~/composables/useSeo";
+import { useAnalytics } from "~/composables/useAnalytics";
 
 const route = useRoute();
 const slug = route.params.slug;
 const { openRegistrationModal } = useRegistration();
+const { trackCta } = useAnalytics();
+const openCta = (label) => { trackCta(label, "blog_post"); openRegistrationModal(); };
 
 // --- SAMPLE DATA STORE (Self-Contained) ---
 const blogPosts = {
@@ -514,4 +518,46 @@ const relatedPosts = computed(() => {
       image: p.heroImage,
     }));
 });
+
+const config = useRuntimeConfig();
+const siteUrl = String(config.public.siteUrl || "https://yuktrix.in").replace(/\/$/, "");
+
+if (post.value) {
+  useSeo({
+    title: `${post.value.title} | YuktriX Research`,
+    description: post.value.excerpt,
+    path: `/blog/${slug}`,
+    image: `${siteUrl}${post.value.featuredImage || post.value.heroImage}`,
+    type: "article",
+    article: {
+      publishedTime: post.value.date,
+      author: post.value.author?.name,
+      section: post.value.category,
+    },
+  });
+
+  useHead({
+    script: [
+      {
+        type: "application/ld+json",
+        innerHTML: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: post.value.title,
+          description: post.value.excerpt,
+          datePublished: post.value.date,
+          author: { "@type": "Organization", name: post.value.author?.name || "YuktriX" },
+          publisher: {
+            "@type": "Organization",
+            name: "YuktriX",
+            logo: { "@type": "ImageObject", url: `${siteUrl}/logo.png` },
+          },
+          image: `${siteUrl}${post.value.featuredImage || post.value.heroImage}`,
+          mainEntityOfPage: { "@type": "WebPage", "@id": `${siteUrl}/blog/${slug}` },
+          articleSection: post.value.category,
+        }),
+      },
+    ],
+  });
+}
 </script>
