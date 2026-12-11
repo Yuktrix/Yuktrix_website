@@ -1,0 +1,299 @@
+{
+ "slug": "opening-range-breakout",
+ "group": "classic",
+ "name": "Opening range breakout",
+ "alsoCalled": "ORB, first 15-minute breakout, 9:30 strategy, morning breakout",
+ "idea": "Draw a box around the first 15 minutes of the day. If price closes above it, people buy a call, which gains on rises, and if below, a put, which gains on falls.",
+ "analogy": "It is the colony tug of war, married men against bachelors. For a minute the rope only trembles. Then one side slips, and you expect it to keep slipping. Some years they dig in and drag everyone back.",
+ "why": "Believers say overnight news gets fought out in the first minutes, and the winner keeps pushing. Mornings really are the busiest time. But it is the most widely taught rule there is, so any easy advantage has had years to fade.",
+ "candles": [
+  [
+   40,
+   44,
+   38,
+   43
+  ],
+  [
+   43,
+   46,
+   41,
+   42
+  ],
+  [
+   42,
+   44.5,
+   40,
+   44
+  ],
+  [
+   44,
+   45.5,
+   42.5,
+   43
+  ],
+  [
+   43,
+   44,
+   40.5,
+   41.5
+  ],
+  [
+   41.5,
+   43.5,
+   41,
+   43
+  ],
+  [
+   43,
+   46.8,
+   42.5,
+   45.4
+  ],
+  [
+   45.4,
+   45.8,
+   43.5,
+   44
+  ],
+  [
+   44,
+   45.5,
+   43,
+   45
+  ],
+  [
+   45,
+   50,
+   44.8,
+   49.5
+  ],
+  [
+   49.5,
+   51.5,
+   48,
+   48.5
+  ],
+  [
+   48.5,
+   49,
+   46,
+   47
+  ],
+  [
+   47,
+   51,
+   46.5,
+   50.5
+  ],
+  [
+   50.5,
+   54.5,
+   50,
+   54
+  ],
+  [
+   54,
+   55.5,
+   52.5,
+   53
+  ],
+  [
+   53,
+   57.5,
+   52.5,
+   57
+  ],
+  [
+   57,
+   60.5,
+   56,
+   60
+  ],
+  [
+   60,
+   61,
+   57.5,
+   58.5
+  ],
+  [
+   58.5,
+   62.5,
+   58,
+   62
+  ],
+  [
+   62,
+   65.5,
+   61.5,
+   65
+  ]
+ ],
+ "fails": [
+  "On sideways days price leaves the box, takes your money, and comes home.",
+  "Options are usually dear in the first half hour. As nerves calm, yours can fall while the index goes your way.",
+  "After one stop, people try the other side, then the first side again. That is three losses before lunch."
+ ],
+ "evidence": "One US paper reported good results, but a re-run on five markets found nothing reliable left after costs. A two-year test of thousands of intraday rules on a US index fund found none that survived allowing for luck.",
+ "emotion": "Two minutes after you buy, price dips to the edge of the box. You sell, feeling wise. Then it rises without you, and you buy again, higher, feeling something else.",
+ "quiz": {
+  "q": "Price pokes above the box, but the candle closes back inside. What does the rule do?",
+  "options": [
+   "Nothing, only a close outside counts",
+   "Buys a call, it crossed the line",
+   "Buys a put, it failed"
+  ],
+  "answer": 0,
+  "why": "The rule wants a close outside the box. Pokes happen all the time, and paying for each one adds up."
+ },
+ "short": "Box the first 15 minutes, then wait for a break",
+ "seo": {
+  "title": "Opening Range Breakout (ORB) Explained | Yuktrix",
+  "description": "The first 15 minutes, one box and one patient rule. Learn ORB with exact entry, stop and exit times, and the dip that makes many people give up."
+ },
+ "plan": {
+  "window": "Range from 9:15 to 9:30 am IST, entries from 9:30 to 11:00 am.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Mark the highest and lowest price from 9:15 to 9:30 am (three candles).",
+   "The range is no taller than 0.6% of the index (our choice). Taller puts the stop too far.",
+   "No breakout has been traded yet today. One trade a day, first signal only."
+  ],
+  "entry": "Buy a call when a 5-minute candle closes above the range, with a body (its thick part) at least half its full height. Buy a put when one closes below the range the same way.",
+  "buy": "At the money (the strike, or fixed price, nearest the index) or one strike in the money. Mornings are fast, so you want roughly 50 to 60 paise per index point. Call above the range, put below it.",
+  "stop": "The index trades at the middle of the range. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, measured on the index.",
+  "timeExit": "After 45 minutes if the index is not halfway to the target, and by 12:00 noon. A stalled breakout usually costs the buyer through melting time value.",
+  "skip": [
+   "The index opened with a gap over 0.8%. Much of the move is gone and options are dear.",
+   "A Reserve Bank announcement or the Budget is due that morning.",
+   "The breakout candle closes over one average candle beyond the range. You would be chasing."
+  ]
+ },
+ "follows": [
+  "Draw the box at 9:30 am sharp",
+  "Buy a close outside, ignore every peek",
+  "Stop after one trade a day"
+ ],
+ "decides": [
+  "Whether today is too wild to trade",
+  "How big a gap or range is too big"
+ ],
+ "steps": [
+  {
+   "upto": 3,
+   "title": "Three candles, one box",
+   "text": "The day's first three candles, five minutes each. Blue rose, pink fell. We box their highest and lowest price. For the next hour and a half, this box is the boss.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 5,
+     "low": 38,
+     "high": 46,
+     "tone": "note",
+     "label": "Opening range"
+    }
+   ]
+  },
+  {
+   "upto": 7,
+   "title": "Only a peek",
+   "text": "Price puts its head above the box, then closes back inside. That is a customer asking the price and walking off. No sale, so the rule stays out.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 9,
+     "low": 38,
+     "high": 46,
+     "tone": "note",
+     "label": "Opening range"
+    },
+    {
+     "type": "point",
+     "at": 6,
+     "y": 46.8,
+     "tone": "bad",
+     "label": "Only a peek"
+    }
+   ]
+  },
+  {
+   "upto": 10,
+   "title": "A proper breakout",
+   "text": "Now a strong blue candle closes above the box. This one counts. The rule buys a call at that close, and the waiting is over. The worrying can begin.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 11,
+     "low": 38,
+     "high": 46,
+     "tone": "note",
+     "label": "Opening range"
+    },
+    {
+     "type": "point",
+     "at": 9,
+     "y": 49.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 13,
+   "title": "The dip that scares people",
+   "text": "Price dips at once, and many sell here. The rule checks only two lines: the stop, its exit, at the middle of the box, and the target, twice as far up.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 42,
+     "from": 2,
+     "to": 15,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 64.5,
+     "from": 9,
+     "to": 15,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "What sitting still did",
+   "text": "The stop was never touched, so the rule stayed, and price reached the target. It is one drawing, ours, so it behaved. Many real breakouts fall back into the box.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 42,
+     "from": 2,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 64.5,
+     "from": 9,
+     "to": 22,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 19,
+     "y": 64.5,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

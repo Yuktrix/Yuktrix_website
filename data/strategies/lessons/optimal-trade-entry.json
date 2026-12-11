@@ -1,0 +1,378 @@
+{
+ "slug": "optimal-trade-entry",
+ "group": "ict",
+ "name": "Optimal trade entry",
+ "alsoCalled": "OTE, golden pocket, premium and discount, Fibonacci retracement entry",
+ "idea": "After a strong rise, price usually gives some of it back. This method waits until 62 to 79% of the rise has been given back, then buys at what it hopes is a discount.",
+ "analogy": "You wait for the end-of-season sale. At 62 to 79% off, that kurta is a bargain, unless it is cheap because the shop is closing down. From the street, both signboards look the same.",
+ "why": "Believers say big traders buy only at a discount, and that these percentages come from a pattern in nature. Buying a dip does keep the stop closer. But nobody has shown that these exact numbers are special.",
+ "candles": [
+  [
+   56,
+   58,
+   54,
+   55
+  ],
+  [
+   55,
+   55.2,
+   51,
+   52
+  ],
+  [
+   52,
+   54.5,
+   51.5,
+   54
+  ],
+  [
+   54,
+   55.5,
+   52,
+   52.5
+  ],
+  [
+   52.5,
+   53,
+   47,
+   47.5
+  ],
+  [
+   47.5,
+   48.5,
+   43,
+   44
+  ],
+  [
+   44,
+   45.5,
+   40,
+   42
+  ],
+  [
+   42,
+   47,
+   41.5,
+   46.5
+  ],
+  [
+   46.5,
+   52,
+   46,
+   51.5
+  ],
+  [
+   51.5,
+   53.5,
+   50,
+   53
+  ],
+  [
+   53,
+   59.5,
+   52.5,
+   59
+  ],
+  [
+   59,
+   63.5,
+   58,
+   63
+  ],
+  [
+   63,
+   66,
+   61.5,
+   65
+  ],
+  [
+   65,
+   70,
+   64.5,
+   68.5
+  ],
+  [
+   68.5,
+   69.5,
+   64,
+   64.5
+  ],
+  [
+   64.5,
+   66,
+   62,
+   62.5
+  ],
+  [
+   62.5,
+   63,
+   57,
+   57.5
+  ],
+  [
+   57.5,
+   58.5,
+   53.5,
+   54
+  ],
+  [
+   54,
+   54.5,
+   49,
+   49.5
+  ],
+  [
+   49.5,
+   51,
+   47,
+   50.5
+  ],
+  [
+   50.5,
+   54,
+   49.5,
+   53.5
+  ],
+  [
+   53.5,
+   55,
+   51.5,
+   52
+  ],
+  [
+   52,
+   57.5,
+   51.5,
+   57
+  ],
+  [
+   57,
+   61,
+   56,
+   60.5
+  ],
+  [
+   60.5,
+   62,
+   58,
+   59
+  ],
+  [
+   59,
+   65.5,
+   58.5,
+   65
+  ],
+  [
+   65,
+   71,
+   64.5,
+   70.5
+  ]
+ ],
+ "fails": [
+  "The band is deep, so a good share of these dips are really the start of a full turn down.",
+  "Strong trends rarely give back 62%. You miss those and get the tired ones.",
+  "The dip and the recovery together can take over an hour, and the option melts all the while."
+ ],
+ "evidence": "We found no independent evidence that 62 to 79% works better than any other depth of dip. Treat the numbers as a shared habit.",
+ "emotion": "Price slips past halfway and still no rising candle. It is even cheaper now, so you buy. When it falls again, you quietly redraw the line until the numbers agree with you.",
+ "quiz": {
+  "q": "A rise runs from 40 up to 70. Where is the 62% pullback?",
+  "options": [
+   "About 58.6",
+   "About 51.4",
+   "About 43.4"
+  ],
+  "answer": 1,
+  "why": "The rise is 30, and 62% of that is 18.6. Take it off 70 and you get 51.4. The first answer measures up from the bottom."
+ },
+ "short": "Wait for a deep discount before joining a rise",
+ "seo": {
+  "title": "Optimal Trade Entry (OTE) Explained | Yuktrix",
+  "description": "The 62 to 79% pullback explained with a kurta sale. See the band, the trigger and the stop step by step, and what the numbers cannot tell you."
+ },
+ "plan": {
+  "window": "10:00 am to 2:00 pm IST.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "A rise starts at a swing bottom (lower than two candles each side) and closes above the latest swing top.",
+   "The rise is at least four average candles tall (high to low, last 10).",
+   "Price then falls into the band where 62 to 79% has been given back.",
+   "It has not traded below the starting bottom."
+  ],
+  "entry": "Buy at the close of the first rising candle that touched the band and closes inside or above it, within six candles of first touch. Skip if the target is under 1.5 times the stop distance. For puts, flip everything.",
+  "buy": "A call one strike in the money. Its strike, the fixed price, is just below the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The index trades below the bottom where the rise began. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (here, the option's price) falls 30% from what you paid.",
+  "target": "The top of the rise.",
+  "timeExit": "After 45 minutes if price is not back to the halfway line, and by 3:00 pm. Deep dips recover slowly while the option melts.",
+  "skip": [
+   "The fall into the band took less than half as many candles as the rise.",
+   "More than 20 candles have passed since the top.",
+   "The whole rise was one candle caused by news."
+  ]
+ },
+ "follows": [
+  "Work out the band to the exact point",
+  "Wait for a rising candle inside it",
+  "Never redraw the line after buying"
+ ],
+ "decides": [
+  "Which bottom and top to measure from",
+  "Writing that choice down before the trade"
+ ],
+ "steps": [
+  {
+   "upto": 7,
+   "title": "Price finds a bottom",
+   "text": "Pink candles drag price down to a bottom. We mark it, and the last top on the way. If price can climb back above that top, something has changed. Can it?",
+   "marks": [
+    {
+     "type": "level",
+     "y": 55.5,
+     "from": 3,
+     "to": 9,
+     "tone": "note",
+     "label": "Last top"
+    },
+    {
+     "type": "point",
+     "at": 6,
+     "y": 40,
+     "tone": "note",
+     "label": "Bottom"
+    }
+   ]
+  },
+  {
+   "upto": 14,
+   "title": "Yes, and strongly",
+   "text": "Blue candles climb hard and close above the old top. This is the rise we care about. We measure it from bottom to top, because now we want it cheaper.",
+   "marks": [
+    {
+     "type": "point",
+     "at": 6,
+     "y": 40,
+     "tone": "note",
+     "label": "Bottom"
+    },
+    {
+     "type": "point",
+     "at": 13,
+     "y": 70,
+     "tone": "note",
+     "label": "Top"
+    },
+    {
+     "type": "level",
+     "y": 55.5,
+     "from": 3,
+     "to": 11,
+     "tone": "note",
+     "label": "Top broken"
+    }
+   ]
+  },
+  {
+   "upto": 18,
+   "title": "Dear or cheap?",
+   "text": "Price falls back. Above the halfway line is called premium, meaning dear, and below it is discount. The shaded band is where 62 to 79% of the rise has been handed back.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 13,
+     "to": 20,
+     "low": 46.3,
+     "high": 51.4,
+     "tone": "note",
+     "label": "62 to 79%"
+    },
+    {
+     "type": "level",
+     "y": 55,
+     "from": 13,
+     "to": 20,
+     "tone": "note",
+     "label": "Halfway"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "A blue candle, finally",
+   "text": "Price drops into the band, and a blue candle closes there. Sellers have paused. The rule buys a call, an option that gains when the market rises.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 13,
+     "to": 21,
+     "low": 46.3,
+     "high": 51.4,
+     "tone": "note",
+     "label": "62 to 79%"
+    },
+    {
+     "type": "point",
+     "at": 19,
+     "y": 50.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 23,
+   "title": "Where the idea dies",
+   "text": "Below the bottom of the rise, there was no rise at all. So that is the stop, where we leave. The target is the old top.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 40,
+     "from": 6,
+     "to": 25,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 70,
+     "from": 13,
+     "to": 25,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 27,
+   "title": "Back to the top",
+   "text": "Price returns to the old top, in a picture where we held the pencil. In real life a fall this deep often means the rise is finished, and the stop is hit.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 40,
+     "from": 6,
+     "to": 29,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 70,
+     "from": 13,
+     "to": 29,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 26,
+     "y": 70,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

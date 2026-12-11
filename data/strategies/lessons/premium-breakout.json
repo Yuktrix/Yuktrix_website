@@ -1,0 +1,342 @@
+{
+ "slug": "premium-breakout",
+ "group": "options",
+ "name": "Premium breakout",
+ "alsoCalled": "Option premium chart trading, straddle breakout, combined premium strategy, premium price action",
+ "idea": "Instead of the index, you watch the chart of the option's own price, called its premium. It normally sinks through the day, so when it climbs above its morning high, something is pushing hard.",
+ "analogy": "Forget the clouds and watch the umbrella seller outside the station. When his price jumps, he expects rain. Sadly, you must pay that jumped price, and if the sun comes out you own a very dear umbrella.",
+ "why": "Believers say the premium already contains direction, speed and fear, so it is more honest than the index. Partly true, since only this chart includes the daily melting. But it follows the index, and jumps with every nervous minute.",
+ "candles": [
+  [
+   46,
+   52,
+   44,
+   50
+  ],
+  [
+   50,
+   53,
+   46,
+   47
+  ],
+  [
+   47,
+   48.5,
+   42,
+   43
+  ],
+  [
+   43,
+   45,
+   39.5,
+   40.5
+  ],
+  [
+   40.5,
+   43,
+   39,
+   42
+  ],
+  [
+   42,
+   42.5,
+   37.5,
+   38
+  ],
+  [
+   38,
+   40,
+   36,
+   37
+  ],
+  [
+   37,
+   38.5,
+   34,
+   35
+  ],
+  [
+   35,
+   39,
+   34.5,
+   38.5
+  ],
+  [
+   38.5,
+   44,
+   38,
+   43
+  ],
+  [
+   43,
+   46,
+   41.5,
+   42.5
+  ],
+  [
+   42.5,
+   49,
+   42,
+   48.5
+  ],
+  [
+   48.5,
+   53.5,
+   47,
+   49.5
+  ],
+  [
+   49.5,
+   51,
+   46.5,
+   50.5
+  ],
+  [
+   50.5,
+   58,
+   50,
+   57.5
+  ],
+  [
+   57.5,
+   61,
+   55,
+   56
+  ],
+  [
+   56,
+   57,
+   51,
+   53.5
+  ],
+  [
+   53.5,
+   60.5,
+   53,
+   60
+  ],
+  [
+   60,
+   67,
+   59,
+   66
+  ],
+  [
+   66,
+   69,
+   63,
+   64
+  ],
+  [
+   64,
+   73,
+   63.5,
+   72
+  ],
+  [
+   72,
+   78,
+   70,
+   77
+  ],
+  [
+   77,
+   84,
+   75,
+   82.5
+  ]
+ ],
+ "fails": [
+  "The premium can break out on nerves alone. When the nerves pass, it shrinks even if the index stays put.",
+  "You are buying after it became dearer, so the same index move now gives you less.",
+  "In a thinly traded strike, one odd trade can hit your stop."
+ ],
+ "evidence": "We found no independent evidence for premium breakout rules, or for straddle ones, which add a call and a put. Results depend on the strike (fixed price) chosen, so it is easy to fool yourself in testing.",
+ "emotion": "The chart has sunk for an hour and you buy, because surely it cannot go lower. It can. An option has a very clear idea of how low it can go, and that is zero.",
+ "quiz": {
+  "q": "The index has not moved for an hour. What has an option's premium most likely done?",
+  "options": [
+   "Fallen, as its time value melted",
+   "Stayed the same",
+   "Risen, a big move is due"
+  ],
+  "answer": 0,
+  "why": "An option loses value simply by waiting. That is why a premium that rises through a quiet hour catches the eye."
+ },
+ "short": "Watch the option's own price instead of the index",
+ "seo": {
+  "title": "Option Premium Breakout Explained | Yuktrix",
+  "description": "Option prices sink by themselves. See what it means when one climbs instead, with exact rules for entry, stop and exit, and how nerves can fool you."
+ },
+ "plan": {
+  "window": "Range from 9:15 to 9:45 am IST, entries from 9:45 am to 1:30 pm.",
+  "chart": "The option's own price on 5-minute candles, plus the index futures chart with VWAP, the day's average price.",
+  "setup": [
+   "At 9:45 am pick the strike nearest the index. Watch its call and put. Keep that strike all day.",
+   "Mark each one's highest and lowest price from 9:15 to 9:45 am.",
+   "The gap between buying and selling price is under 0.5% of the premium.",
+   "For the call, the index futures are above VWAP. For the put, below it.",
+   "The call and put prices added together are no lower than 30 minutes ago."
+  ],
+  "entry": "Buy whichever option first has a 5-minute candle close above its own morning high, if the other conditions hold. One trade a day.",
+  "buy": "The exact option whose chart broke out, call or put, at the strike chosen at 9:45 am. A cheaper strike is a different trade, because its chart did not break out.",
+  "stop": "Sell when the premium falls to the middle of its morning range, or the index futures close on the wrong side of VWAP, whichever is first. If the first is over 25% below entry, skip the trade.",
+  "target": "Twice the distance from entry to stop, measured on the premium.",
+  "timeExit": "After 45 minutes if the premium is not halfway to the target, and by 2:45 pm. This chart sinks by itself when nothing happens.",
+  "skip": [
+   "It is expiry day. Premiums jump too wildly for a morning range to mean anything.",
+   "A scheduled announcement is due. The premium is swollen, and shrinks straight after.",
+   "The breakout candle closes more than 10% above the morning high.",
+   "The strike trades thinly, with gaps between its candles."
+  ]
+ },
+ "follows": [
+  "Watch the call and the put at once",
+  "Sleep through every peek",
+  "Keep the same strike all day"
+ ],
+ "decides": [
+  "Which strike to watch in the first place",
+  "How thinly traded is too thin"
+ ],
+ "steps": [
+  {
+   "upto": 6,
+   "title": "One option, on its own",
+   "text": "This is the price of one call, an option that gains when the market rises. We box its first 30 minutes. Mostly pink already: it is melting, and nobody has touched it.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 8,
+     "low": 37.5,
+     "high": 53,
+     "tone": "note",
+     "label": "Premium range"
+    }
+   ]
+  },
+  {
+   "upto": 9,
+   "title": "The melt",
+   "text": "Nothing much happens, yet the call keeps getting cheaper. That is time decay, the rent a buyer pays for every minute he waits. The rule has not moved in yet.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 11,
+     "low": 37.5,
+     "high": 53,
+     "tone": "note",
+     "label": "Premium range"
+    },
+    {
+     "type": "point",
+     "at": 7,
+     "y": 34,
+     "tone": "bad",
+     "label": "Time decay"
+    }
+   ]
+  },
+  {
+   "upto": 13,
+   "title": "A poke that fails",
+   "text": "The price recovers and peeks above its morning high, but the candle closes back inside the box. No trade. Peeks are free to watch and expensive to buy.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 14,
+     "low": 37.5,
+     "high": 53,
+     "tone": "note",
+     "label": "Premium range"
+    },
+    {
+     "type": "point",
+     "at": 12,
+     "y": 53.5,
+     "tone": "bad",
+     "label": "Only a peek"
+    }
+   ]
+  },
+  {
+   "upto": 15,
+   "title": "Out of the box",
+   "text": "A strong blue candle closes above the morning high. Something is now pushing harder than the melt. The rule buys this exact call, and not its cheaper cousin.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 53,
+     "from": 0,
+     "to": 16,
+     "tone": "note",
+     "label": "Morning high"
+    },
+    {
+     "type": "point",
+     "at": 14,
+     "y": 57.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 18,
+   "title": "Exits, on the same chart",
+   "text": "The middle of the morning box is the stop, where we leave if wrong. It is about a fifth below. The target is twice as far above.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 45.3,
+     "from": 14,
+     "to": 20,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 82,
+     "from": 14,
+     "to": 20,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 23,
+   "title": "Up it went",
+   "text": "The price reaches the target in our invented example. Real pushes can fade without warning, and a premium falls faster than it rose.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 45.3,
+     "from": 14,
+     "to": 25,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 82,
+     "from": 14,
+     "to": 25,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 22,
+     "y": 82,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

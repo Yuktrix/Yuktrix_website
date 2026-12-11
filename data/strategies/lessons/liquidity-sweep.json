@@ -1,0 +1,349 @@
+{
+ "slug": "liquidity-sweep",
+ "group": "smc",
+ "name": "Liquidity sweep",
+ "alsoCalled": "Stop hunt, liquidity grab, turtle soup, fake-out",
+ "idea": "Many traders put their stops, meaning automatic exits, in the same obvious place. A sweep is when price pokes through that place, sets them off and falls straight back, and people trade that fall.",
+ "analogy": "A spinner floats one up, begging to be hit. The batter dances down the pitch, swings, misses, and the keeper has the bails off. The sweep is that tempting ball. You wait until the batter has actually missed.",
+ "why": "Stops really do bunch up at obvious levels. Believers add that big traders push price there on purpose, which no chart can show. The catch: research found that hitting stops often makes a move run further instead of reversing.",
+ "candles": [
+  [
+   60,
+   62,
+   59,
+   61.5
+  ],
+  [
+   61.5,
+   65,
+   61,
+   64.5
+  ],
+  [
+   64.5,
+   69,
+   64,
+   68.5
+  ],
+  [
+   68.5,
+   72,
+   67,
+   70
+  ],
+  [
+   70,
+   70.5,
+   66,
+   66.5
+  ],
+  [
+   66.5,
+   67,
+   63,
+   63.5
+  ],
+  [
+   63.5,
+   64.5,
+   61,
+   62
+  ],
+  [
+   62,
+   65.5,
+   61.5,
+   65
+  ],
+  [
+   65,
+   69,
+   64.5,
+   68
+  ],
+  [
+   68,
+   71.8,
+   67,
+   70
+  ],
+  [
+   70,
+   70.6,
+   67,
+   67.5
+  ],
+  [
+   67.5,
+   68,
+   64.5,
+   65
+  ],
+  [
+   65,
+   66,
+   63.5,
+   64
+  ],
+  [
+   64,
+   68,
+   63.8,
+   67.5
+  ],
+  [
+   67.5,
+   71,
+   67,
+   70.5
+  ],
+  [
+   70.5,
+   77,
+   69,
+   69.5
+  ],
+  [
+   69.5,
+   71.5,
+   67.5,
+   68
+  ],
+  [
+   68,
+   68.5,
+   63.8,
+   64.5
+  ],
+  [
+   64.5,
+   66.5,
+   63.9,
+   66
+  ],
+  [
+   66,
+   66.5,
+   60,
+   60.5
+  ],
+  [
+   60.5,
+   62,
+   57,
+   57.5
+  ],
+  [
+   57.5,
+   59.5,
+   56.5,
+   59
+  ],
+  [
+   59,
+   59.5,
+   52.5,
+   53
+  ],
+  [
+   53,
+   54,
+   48.5,
+   49.5
+  ],
+  [
+   49.5,
+   51,
+   47.5,
+   48
+  ]
+ ],
+ "fails": [
+  "Many pokes are real breakouts. Holding a put against one is the fastest way to watch your money shrink.",
+  "A sudden spike makes options dearer, so you usually overpay at the trigger.",
+  "After a tall spike the stop is far away, and one lot can lose more than you planned."
+ ],
+ "evidence": "Research on currency markets found that stops do cluster near obvious levels, but setting them off tended to push price further the same way. We found no independent test of this trade on Indian indices.",
+ "emotion": "Price pokes above the line. Half the crowd buys the breakout, the other half bets against it to look clever. Your thumb hovers over both buttons, and the candle has not even closed yet.",
+ "quiz": {
+  "q": "Price has poked above two equal tops. The candle has not closed yet. What does the rule do?",
+  "options": [
+   "Buys a put, it is obviously a trap",
+   "Buys a call, it is obviously a breakout",
+   "Nothing, until a candle closes back below"
+  ],
+  "answer": 2,
+  "why": "Before the close, a trap and a real breakout look like twins. Waiting costs a little. Guessing wrong costs the whole stop."
+ },
+ "short": "Price fakes a breakout, then falls straight back",
+ "seo": {
+  "title": "Liquidity Sweep (Stop Hunt) Explained | Yuktrix",
+  "description": "Why price pokes above an obvious top and falls back. A liquidity sweep in six simple steps, with exact entry and exit rules, and the honest catch."
+ },
+ "plan": {
+  "window": "9:45 am to 2:15 pm IST.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Two swing tops, each higher than two candles either side, within 30 candles of each other.",
+   "Their heights differ by at most a quarter of an average candle (last 10). Our definition of equal.",
+   "A later candle trades above the higher top.",
+   "That candle, or one of the next two, closes back below the lower of the two tops."
+  ],
+  "entry": "Within three candles of closing back below, a 5-minute candle must close under the low of the candle that poked highest. Buy at that close. For calls below equal bottoms, flip every rule.",
+  "buy": "A put one strike in the money, meaning its strike (fixed price) is just above the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The index trades above the top of the poke. Sell immediately, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, measured on the index.",
+  "timeExit": "After 40 minutes if the index is not halfway to the target, and by 3:00 pm. A failed breakout should fall quickly. If it does not, the idea is stale.",
+  "skip": [
+   "The index is trending hard: its last four swing tops and bottoms all rose.",
+   "The poke is over two average candles above the tops. That is more likely a real breakout.",
+   "A scheduled announcement is due within 30 minutes."
+  ]
+ },
+ "follows": [
+  "Measure whether two tops are truly equal",
+  "Do nothing until the candle has closed",
+  "Get out above the poke, every single time"
+ ],
+ "decides": [
+  "How close two tops must be to count",
+  "Which pokes to distrust, since nobody knows early"
+ ],
+ "steps": [
+  {
+   "upto": 6,
+   "title": "A top everyone noticed",
+   "text": "Blue candles climb, pink ones fall back, and that leaves a top. Many traders now place their orders just above the line, all in the same spot. Price will pay them a visit.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 72,
+     "from": 3,
+     "to": 8,
+     "tone": "note",
+     "label": "First top"
+    }
+   ]
+  },
+  {
+   "upto": 13,
+   "title": "The same top, again",
+   "text": "Price climbs to the same height and fails again. Two equal tops, one obvious line. A pile of orders now sits just above it, like slippers outside a temple.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 72,
+     "from": 3,
+     "to": 15,
+     "tone": "note",
+     "label": "Equal tops"
+    },
+    {
+     "type": "point",
+     "at": 9,
+     "y": 71.8,
+     "tone": "note",
+     "label": "Second top"
+    }
+   ]
+  },
+  {
+   "upto": 16,
+   "title": "The poke",
+   "text": "The sweep: price shoots above the line, sets off all those orders, and closes back below it in the same candle. Anyone who bought that exciting breakout is now stuck upstairs.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 72,
+     "from": 3,
+     "to": 17,
+     "tone": "note",
+     "label": "Equal tops"
+    },
+    {
+     "type": "point",
+     "at": 15,
+     "y": 77,
+     "tone": "bad",
+     "label": "Sweep"
+    }
+   ]
+  },
+  {
+   "upto": 17,
+   "title": "Now we know it failed",
+   "text": "The next pink candle closes below the lowest point of the sweep candle. The poke has failed. The rule buys a put, an option that gains when the market falls.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 69,
+     "from": 15,
+     "to": 19,
+     "tone": "note",
+     "label": "Sweep candle low"
+    },
+    {
+     "type": "point",
+     "at": 16,
+     "y": 68,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "Stop above, target below",
+   "text": "We get out if price trades above the top of the poke, because then the breakout was real. That is the stop. The target is twice as far below the entry.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 77,
+     "from": 15,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 50,
+     "from": 16,
+     "to": 22,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 25,
+   "title": "This poke really failed",
+   "text": "Price slides to the target, in this one drawing of ours. Here is the uncomfortable part: a real breakout looks exactly the same at the moment of the poke.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 77,
+     "from": 15,
+     "to": 27,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 50,
+     "from": 16,
+     "to": 27,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 23,
+     "y": 50,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

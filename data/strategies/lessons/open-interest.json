@@ -1,0 +1,351 @@
+{
+ "slug": "open-interest",
+ "group": "options",
+ "name": "Open interest walls",
+ "alsoCalled": "OI analysis, option chain reading, PCR, max pain",
+ "idea": "Open interest (OI) counts the option contracts still open at each strike, an option's fixed price. A strike crowded with calls is treated as a ceiling, and this lesson waits for it to break.",
+ "analogy": "Villagers pile sandbags where they think the river will stop. The pile shows where they have bet, and nobody has asked the river. If water does come over, they all run at once. This trade waits for the running.",
+ "why": "Believers say option sellers are smart and defend their strikes. But every contract has a buyer and a seller, so OI cannot say who is right. A broken wall can start a real rush. PCR and max pain, two popular gauges, are shakier.",
+ "candles": [
+  [
+   54,
+   56,
+   53,
+   55.5
+  ],
+  [
+   55.5,
+   58,
+   55,
+   57.5
+  ],
+  [
+   57.5,
+   61,
+   57,
+   60
+  ],
+  [
+   60,
+   62.3,
+   59,
+   59.5
+  ],
+  [
+   59.5,
+   60,
+   56,
+   56.5
+  ],
+  [
+   56.5,
+   57.5,
+   53.5,
+   54
+  ],
+  [
+   54,
+   55,
+   50.5,
+   51
+  ],
+  [
+   51,
+   52.5,
+   49.7,
+   52
+  ],
+  [
+   52,
+   55,
+   51.5,
+   54.5
+  ],
+  [
+   54.5,
+   57,
+   54,
+   56
+  ],
+  [
+   56,
+   57.5,
+   54.5,
+   55
+  ],
+  [
+   55,
+   59,
+   54.5,
+   58.5
+  ],
+  [
+   58.5,
+   61.8,
+   58,
+   60.5
+  ],
+  [
+   60.5,
+   61.5,
+   58.5,
+   59
+  ],
+  [
+   59,
+   60,
+   57.5,
+   59.5
+  ],
+  [
+   59.5,
+   61.7,
+   59,
+   61
+  ],
+  [
+   61,
+   64.8,
+   60.8,
+   64.5
+  ],
+  [
+   64.5,
+   67,
+   63.5,
+   66.5
+  ],
+  [
+   66.5,
+   67,
+   63,
+   63.5
+  ],
+  [
+   63.5,
+   64.5,
+   61.8,
+   64
+  ],
+  [
+   64,
+   65,
+   61.5,
+   62
+  ],
+  [
+   62,
+   62.5,
+   59.5,
+   60
+  ],
+  [
+   60,
+   61,
+   58,
+   58.5
+  ],
+  [
+   58.5,
+   60,
+   57.5,
+   59
+  ]
+ ],
+ "fails": [
+  "OI cannot tell you who is buying and who is selling, so the same number supports both stories.",
+  "The numbers arrive late. By the time the pile shrinks on your screen, the index has often jumped already.",
+  "Options get dearer at the wall too. A call bought in the burst drops fast if price slips back a little."
+ ],
+ "evidence": "US research found that shares tend to finish expiry day close to strike prices, but that is about the close. We found no independent evidence for OI walls, PCR or max pain as intraday signals on Indian indices.",
+ "emotion": "Price sits just under the wall, and social media says sellers are trapped. You buy early. The wall holds. You buy more, because the OI says so. The OI said nothing of the kind.",
+ "quiz": {
+  "q": "A strike has a huge number of open calls. What do you know for sure?",
+  "options": [
+   "Price cannot go above it",
+   "Smart sellers are certain the market will fall",
+   "Many calls there are open, each with a buyer and a seller"
+  ],
+  "answer": 2,
+  "why": "That is all OI says. Who turns out to be right, the buyers or the sellers, is not in the number."
+ },
+ "short": "When a crowded price ceiling starts to give way",
+ "seo": {
+  "title": "Open Interest (OI) Walls Explained | Yuktrix",
+  "description": "What open interest, call walls and put walls really tell you. See one wall break, one trade lose, and the exact rules, explained without jargon."
+ },
+ "plan": {
+  "window": "10:00 am to 2:15 pm IST.",
+  "chart": "The index on 5-minute candles, plus the option chain (the list of all strikes) for the nearest expiry, refreshed every 5 minutes.",
+  "setup": [
+   "Call wall: most open calls within ten strikes of the index, at least 1.3 times the next highest (our choice).",
+   "The index came within half an average candle of the wall and was turned back, at least once today.",
+   "Open calls at that strike are now at least 10% below their highest of the day.",
+   "Open puts at that strike have risen over the last 30 minutes."
+  ],
+  "entry": "Buy when a 5-minute candle closes above the wall while the last two conditions hold. For puts at the put wall, flip every rule.",
+  "buy": "A call at the wall strike or the one below it, whichever is just in the money (just under the index) after the break. It moves roughly 50 to 60 paise per index point and needs no far target.",
+  "stop": "The index trades below the wall by half an average candle (high to low, last 10). Sell at once. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, or the next strike with a big pile of calls, if that comes first.",
+  "timeExit": "After 40 minutes if the index is not halfway to the target, and by 3:00 pm. A rush is quick. No rush means the idea was wrong.",
+  "skip": [
+   "Open calls are still rising as price crosses. The sellers are not giving up.",
+   "The data is more than five minutes old.",
+   "Two or three strikes have similar piles, so there is no clear wall."
+  ]
+ },
+ "follows": [
+  "Find the biggest pile every five minutes",
+  "Insist on both signals before buying",
+  "Refuse to trade on old data"
+ ],
+ "decides": [
+  "Whether to believe any story about OI",
+  "How much bigger a pile must be"
+ ],
+ "steps": [
+  {
+   "upto": 4,
+   "title": "The crowded ceiling",
+   "text": "At this line the most calls, options that bet on a rise, are open. People call it a wall. Blue candles climb to it, then a pink one drops away. Will it hold?",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62,
+     "from": 0,
+     "to": 6,
+     "tone": "note",
+     "label": "Call wall"
+    },
+    {
+     "type": "point",
+     "at": 3,
+     "y": 62.3,
+     "tone": "note",
+     "label": "Turned back"
+    }
+   ]
+  },
+  {
+   "upto": 9,
+   "title": "A crowded floor too",
+   "text": "Lower down is the strike with the most open puts, options that bet on a fall. Price dips to it and bounces. The market is boxed between two crowds.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62,
+     "from": 0,
+     "to": 11,
+     "tone": "note",
+     "label": "Call wall"
+    },
+    {
+     "type": "level",
+     "y": 50,
+     "from": 0,
+     "to": 11,
+     "tone": "note",
+     "label": "Put wall"
+    }
+   ]
+  },
+  {
+   "upto": 16,
+   "title": "Leaning on the wall",
+   "text": "Price tests the ceiling again, and each dip is shallower. Now we watch the crowd instead of the candles: are the open calls at that strike going down?",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62,
+     "from": 0,
+     "to": 18,
+     "tone": "note",
+     "label": "Call wall"
+    },
+    {
+     "type": "point",
+     "at": 12,
+     "y": 61.8,
+     "tone": "note",
+     "label": "Second test"
+    }
+   ]
+  },
+  {
+   "upto": 17,
+   "title": "The crowd gives up",
+   "text": "Open calls drop as sellers give up, and a blue candle closes above the wall. The rule needs both. Now it buys a call at that close.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62,
+     "from": 0,
+     "to": 19,
+     "tone": "note",
+     "label": "Call wall"
+    },
+    {
+     "type": "point",
+     "at": 16,
+     "y": 64.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "A nervous few minutes",
+   "text": "Price dips back to the wall. The stop, our exit, sits a little below it, and the target is twice as far above. The rule feels nothing. You will.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60.4,
+     "from": 16,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 72.7,
+     "from": 16,
+     "to": 22,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 24,
+   "title": "The wall wins",
+   "text": "No rush comes. Sellers return, price slips under the wall, and the rule sells at its stop. We kept this ending on purpose, because a planned loss should feel ordinary.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60.4,
+     "from": 16,
+     "to": 26,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 72.7,
+     "from": 16,
+     "to": 26,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 21,
+     "y": 60.4,
+     "tone": "bad",
+     "label": "Stop hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

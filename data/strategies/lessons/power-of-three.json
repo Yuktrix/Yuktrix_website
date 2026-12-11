@@ -1,0 +1,313 @@
+{
+ "slug": "power-of-three",
+ "group": "ict",
+ "name": "Power of three",
+ "alsoCalled": "PO3, AMD, Judas swing",
+ "idea": "ICT (Inner Circle Trader) sees the day as a play in three acts: a quiet range, a false move, then the real one. People wait for the false move to fail, then join the other side.",
+ "analogy": "A kabaddi raider stands still, then leans left, and every defender lunges that way. Then he goes right. Your job is to ignore the lean and move only once he has really gone.",
+ "why": "Believers say big players buy quietly, push price the wrong way to scare people out, then begin the real move. False breaks do happen often. But this was built for a market open nearly 24 hours, and ours sleeps.",
+ "candles": [
+  [
+   52,
+   55,
+   51,
+   54
+  ],
+  [
+   54,
+   56,
+   52.5,
+   53
+  ],
+  [
+   53,
+   54,
+   49.5,
+   50
+  ],
+  [
+   50,
+   52,
+   48,
+   51.5
+  ],
+  [
+   51.5,
+   54.5,
+   51,
+   54
+  ],
+  [
+   54,
+   55.8,
+   52,
+   52.5
+  ],
+  [
+   52.5,
+   53,
+   49,
+   49.5
+  ],
+  [
+   49.5,
+   52,
+   48.4,
+   51.5
+  ],
+  [
+   51.5,
+   53.5,
+   50.5,
+   51
+  ],
+  [
+   51,
+   52,
+   48.5,
+   49
+  ],
+  [
+   49,
+   49.5,
+   44,
+   44.5
+  ],
+  [
+   44.5,
+   45.5,
+   41,
+   43
+  ],
+  [
+   43,
+   48.8,
+   42.5,
+   48.5
+  ],
+  [
+   48.5,
+   50,
+   47,
+   49.5
+  ],
+  [
+   49.5,
+   53.5,
+   49,
+   53
+  ],
+  [
+   53,
+   56.5,
+   52,
+   55.5
+  ],
+  [
+   55.5,
+   57,
+   53.5,
+   54
+  ],
+  [
+   54,
+   58.5,
+   53.5,
+   58
+  ],
+  [
+   58,
+   61,
+   57,
+   60.5
+  ],
+  [
+   60.5,
+   61.5,
+   58.5,
+   59
+  ],
+  [
+   59,
+   63,
+   58.5,
+   62.5
+  ],
+  [
+   62.5,
+   65,
+   62,
+   64.5
+  ]
+ ],
+ "fails": [
+  "On trending days the false move is the real one. Your call loses quickly, and you badly want to try again.",
+  "Price must cross the whole range to reach the target. If that takes an hour, melting time value eats much of the gain.",
+  "The three acts look clearest in the evening, when the market is shut and everyone is an expert."
+ ],
+ "evidence": "We found no independent evidence that days follow three acts more often than chance. Treat it as a good story until you have tested it.",
+ "emotion": "Act two. The fall looks so real that you buy a put at the very bottom. Then price climbs back into the box and you still hold, because being wrong so soon feels embarrassing.",
+ "quiz": {
+  "q": "Price closes below the morning range. What does the rule do?",
+  "options": [
+   "Buys a put, the market is falling",
+   "Buys a call at once, it must be fake",
+   "Waits to see if it closes back inside within three candles"
+  ],
+  "answer": 2,
+  "why": "Only a close back inside shows that the break failed. Until then, it could be the start of a real fall."
+ },
+ "short": "A quiet morning, a false move, then the real one",
+ "seo": {
+  "title": "Power of Three (AMD) Explained Simply | Yuktrix",
+  "description": "ICT's three-act day, adapted to Indian market hours. See the quiet range, the false move and the trigger, with clear rules and an honest warning."
+ },
+ "plan": {
+  "window": "Range from 9:15 to 10:00 am IST, entries from 10:00 to 11:30 am. These Indian times are our choice, not ICT's.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Mark the highest and lowest price from 9:15 to 10:00 am (nine candles).",
+   "The range is no taller than five average candles, so the morning really was quiet.",
+   "After 10:00 am, a candle closes below the range.",
+   "Within the next three candles, one closes back inside the range."
+  ],
+  "entry": "Buy at the close of the first candle back inside the range, as long as the target is at least 1.5 times as far as the stop. For puts, flip every rule.",
+  "buy": "A call one strike in the money: its strike (the fixed price) is one step below the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The index trades below the lowest point of the false move. Sell at once, no bargaining. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "The top of the morning range, plus the height of the range.",
+  "timeExit": "By 12:30 pm whatever happens. Sooner, after 45 minutes, if the index has not reached the middle of the range. A real third act should not be slow.",
+  "skip": [
+   "The first 45 minutes were one strong push instead of a range.",
+   "The false move goes further than the range's height. That is a trend.",
+   "The index opened with a gap bigger than the whole morning range.",
+   "The range breaks on the other side first."
+  ]
+ },
+ "follows": [
+  "Draw the 10:00 am box without opinions",
+  "Buy only after the close back inside",
+  "Leave by 12:30 pm, whatever happens"
+ ],
+ "decides": [
+  "Which days are quiet enough to try this",
+  "Deciding that at 10:00 am, before the ending"
+ ],
+ "steps": [
+  {
+   "upto": 9,
+   "title": "Act one: nothing happens",
+   "text": "From 9:15 to 10:00 am, blue candles rise, pink ones fall, and price goes nowhere. We draw a box around it all. Soon price will escape the box, and many will believe it.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 11,
+     "low": 48,
+     "high": 56,
+     "tone": "note",
+     "label": "Morning range"
+    }
+   ]
+  },
+  {
+   "upto": 12,
+   "title": "Act two: the false move",
+   "text": "Price drops out of the bottom, and people rush to buy puts, options that gain on a fall. If this drop is a fake, it is called a Judas swing. The rule waits.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 13,
+     "low": 48,
+     "high": 56,
+     "tone": "note",
+     "label": "Morning range"
+    },
+    {
+     "type": "point",
+     "at": 11,
+     "y": 41,
+     "tone": "bad",
+     "label": "Judas swing"
+    }
+   ]
+  },
+  {
+   "upto": 13,
+   "title": "Back inside the box",
+   "text": "Within three candles, a blue candle closes back inside the box, so the fall has failed. The rule buys a call, which gains when price rises, at that close.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 14,
+     "low": 48,
+     "high": 56,
+     "tone": "note",
+     "label": "Morning range"
+    },
+    {
+     "type": "point",
+     "at": 12,
+     "y": 48.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 16,
+   "title": "Nothing left to argue",
+   "text": "The lowest point of the false move is the stop. Below it, we were wrong and we leave. The target is the height of the box, added above the box.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 41,
+     "from": 11,
+     "to": 18,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 64,
+     "from": 12,
+     "to": 18,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 22,
+   "title": "Act three: the real move",
+   "text": "Price walks up through the box and reaches the target. We wrote this script, so naturally it did. On many real days the fall simply continues, and the stop is hit.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 41,
+     "from": 11,
+     "to": 24,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 64,
+     "from": 12,
+     "to": 24,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 21,
+     "y": 64,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

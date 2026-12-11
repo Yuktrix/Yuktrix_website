@@ -1,0 +1,360 @@
+{
+ "slug": "fair-value-gap",
+ "group": "smc",
+ "name": "Fair value gap",
+ "alsoCalled": "FVG, imbalance, price void, three-candle gap",
+ "idea": "Sometimes price moves so fast that three candles leave an empty hole between the first and the third. People wait for price to come back into that hole, then try to join the move.",
+ "analogy": "An express train flies past three small stations. The people on those platforms are sure it will come back for them. Sometimes it does. Sometimes they are still there at night, holding their tiffin boxes.",
+ "why": "Believers say the rush left buyers unserved, so price must return for them. Fast moves do leave thin trading behind. But price revisits most recent levels anyway, hole or no hole, so a return tells you very little.",
+ "candles": [
+  [
+   40,
+   41,
+   38,
+   38.5
+  ],
+  [
+   38.5,
+   40.5,
+   38,
+   40
+  ],
+  [
+   40,
+   42,
+   39,
+   41.5
+  ],
+  [
+   41.5,
+   42.5,
+   40,
+   40.5
+  ],
+  [
+   40.5,
+   41.5,
+   39,
+   41
+  ],
+  [
+   41,
+   43,
+   40.5,
+   42.5
+  ],
+  [
+   42.5,
+   43.5,
+   41,
+   41.5
+  ],
+  [
+   41.5,
+   42,
+   39.5,
+   40.5
+  ],
+  [
+   40.5,
+   42.5,
+   40,
+   42
+  ],
+  [
+   42,
+   43.2,
+   41,
+   42.5
+  ],
+  [
+   42.5,
+   52.5,
+   42,
+   52
+  ],
+  [
+   52,
+   56,
+   50,
+   55
+  ],
+  [
+   55,
+   58.5,
+   54,
+   58
+  ],
+  [
+   58,
+   60,
+   56.5,
+   59
+  ],
+  [
+   59,
+   59.5,
+   55,
+   55.5
+  ],
+  [
+   55.5,
+   56,
+   51.5,
+   52
+  ],
+  [
+   52,
+   53,
+   46.5,
+   48.5
+  ],
+  [
+   48.5,
+   52.5,
+   47,
+   52
+  ],
+  [
+   52,
+   56,
+   51,
+   55.5
+  ],
+  [
+   55.5,
+   57,
+   53.5,
+   54.5
+  ],
+  [
+   54.5,
+   60.5,
+   54,
+   60
+  ],
+  [
+   60,
+   63,
+   58.5,
+   62.5
+  ],
+  [
+   62.5,
+   64,
+   60,
+   61
+  ],
+  [
+   61,
+   67,
+   60.5,
+   66.5
+  ],
+  [
+   66.5,
+   70.5,
+   66,
+   70
+  ]
+ ],
+ "fails": [
+  "Small charts are full of gaps. Many fill completely and price keeps falling, so the stop is hit again and again.",
+  "The strongest moves never come back to the gap. You miss those and get invited to the weak ones.",
+  "After a rush the option is often overpriced. When things calm down it can get cheaper, even if the index has not fallen."
+ ],
+ "evidence": "One published test, by a firm selling testing software, found that gaps do fill often. Levels with no gap were reached about as often. We found no study checked by independent researchers.",
+ "emotion": "The huge candle has just closed and your heart is running. You buy at the very top. Then comes the dip, you sell in panic, and that is exactly where the rule was getting ready to buy.",
+ "quiz": {
+  "q": "When is there a bullish (upward) fair value gap?",
+  "options": [
+   "When the market opens above yesterday's close",
+   "When the third candle's low is above the first candle's high",
+   "When any blue candle is big"
+  ],
+  "answer": 1,
+  "why": "It takes three candles and an empty space. An overnight jump is a different animal, and one big candle alone leaves no hole."
+ },
+ "short": "Price jumps, leaves a hole, and may come back to it",
+ "seo": {
+  "title": "Fair Value Gap (FVG) Explained Simply | Yuktrix",
+  "description": "Three candles, one hole in the chart. See how a fair value gap forms, when the rule acts, where it gets out, and why gaps are easy to believe in."
+ },
+ "plan": {
+  "window": "9:45 am to 2:00 pm IST.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Three candles in a row: the third one's low stays above the first one's high.",
+   "The middle candle's body (thick part) is at least 1.5 times the average of the 10 before it (our choice).",
+   "The gap is at least half an average candle tall (high to low, last 10).",
+   "The index is above the midpoint of its first half hour, so the day agrees."
+  ],
+  "entry": "Within 12 candles of the gap, price must trade into it, and then a rising 5-minute candle must close above it. Buy at that close. For puts, which grow when the market falls, flip every rule.",
+  "buy": "A call one strike in the money. Strike means the option's fixed price, here just below the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need much more movement to break even.",
+  "stop": "The index trades below the gap, meaning under the first candle's high. Sell at once, at any price. Backstop, our choice: also sell if the premium (the option's price) is down 30% from what you paid.",
+  "target": "Twice as far from the entry as the stop is, measured on the index.",
+  "timeExit": "After 45 minutes if the index is not halfway to the target, and by 3:00 pm anyway. Every pause melts the option.",
+  "skip": [
+   "It is only the overnight jump between yesterday's close and today's first candle.",
+   "Price has already entered this gap once.",
+   "The gap is taller than three average candles, so the stop is too far.",
+   "A scheduled announcement is due within 30 minutes."
+  ]
+ },
+ "follows": [
+  "Find every gap, since it is plain arithmetic",
+  "Ignore gaps that are too small",
+  "Let the huge candle go without chasing it"
+ ],
+ "decides": [
+  "Which gaps matter, written down as numbers",
+  "Which hours and directions are worth testing"
+ ],
+ "steps": [
+  {
+   "upto": 10,
+   "title": "A narrow little lane",
+   "text": "Price is pacing in a narrow lane: blue candle up, pink candle down, repeat. Remember the top of the last candle, now marked. The next candle is going to leap away from it.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 43.2,
+     "from": 9,
+     "to": 12,
+     "tone": "note",
+     "label": "First candle's top"
+    }
+   ]
+  },
+  {
+   "upto": 12,
+   "title": "The hole appears",
+   "text": "A huge blue candle shoots up, and the one after it never dips back to our marked line. The space between, which price crossed in one rush, is the fair value gap.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 9,
+     "to": 14,
+     "low": 43.2,
+     "high": 50,
+     "tone": "note",
+     "label": "Fair value gap"
+    },
+    {
+     "type": "point",
+     "at": 9,
+     "y": 43.2,
+     "tone": "note",
+     "label": "Candle 1 high"
+    },
+    {
+     "type": "point",
+     "at": 11,
+     "y": 50,
+     "tone": "note",
+     "label": "Candle 3 low"
+    }
+   ]
+  },
+  {
+   "upto": 16,
+   "title": "Price turns round",
+   "text": "Price climbs a bit more, then slides back towards the hole. The rule does nothing yet. Anyone who chased the top is already having a bad lunch.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 9,
+     "to": 18,
+     "low": 43.2,
+     "high": 50,
+     "tone": "note",
+     "label": "Fair value gap"
+    }
+   ]
+  },
+  {
+   "upto": 18,
+   "title": "Into the hole, and out",
+   "text": "A pink candle dips into the gap. The next one is blue and closes back above it, so buyers have turned up. The rule buys a call, which grows when the market rises.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 9,
+     "to": 19,
+     "low": 43.2,
+     "high": 50,
+     "tone": "note",
+     "label": "Fair value gap"
+    },
+    {
+     "type": "point",
+     "at": 16,
+     "y": 46.5,
+     "tone": "note",
+     "label": "Into the gap"
+    },
+    {
+     "type": "point",
+     "at": 17,
+     "y": 52,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 21,
+   "title": "If the hole fills",
+   "text": "The bottom of the gap is our stop, the line where we leave. If the whole hole fills, the idea is dead. The target is twice as far away, in the other direction.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 43.2,
+     "from": 9,
+     "to": 23,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 69.6,
+     "from": 17,
+     "to": 23,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 25,
+   "title": "Right, after some waiting",
+   "text": "It reaches the target after two pauses, because we drew it to. Look at those pauses. Each one cost the option some time value, even though the idea was right.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 43.2,
+     "from": 9,
+     "to": 27,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 69.6,
+     "from": 17,
+     "to": 27,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 24,
+     "y": 69.6,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

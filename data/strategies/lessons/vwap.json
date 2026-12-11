@@ -1,0 +1,297 @@
+{
+ "slug": "vwap",
+ "group": "classic",
+ "name": "VWAP pullback",
+ "alsoCalled": "Volume weighted average price, institutional average, VWAP bounce, VWAP rejection",
+ "idea": "VWAP is the average price paid so far today, with busy moments counting more. In a falling market, people wait for price to climb back to it, get turned away, then buy a put, which gains on falls.",
+ "analogy": "Take the average price everyone paid for tomatoes at the mandi today, kilo by kilo. Price is lower now, so most buyers are sulking. When it climbs back to that average, many sell, just to get out even.",
+ "why": "Big funds really are judged against VWAP, so serious people do watch it. That does not force price to turn there. And nobody trades the index itself, so VWAP has to come from its futures, the contracts that follow it.",
+ "candles": [
+  [
+   70,
+   72,
+   67,
+   68
+  ],
+  [
+   68,
+   69,
+   64,
+   64.5
+  ],
+  [
+   64.5,
+   66,
+   62,
+   65
+  ],
+  [
+   65,
+   66,
+   61,
+   61.5
+  ],
+  [
+   61.5,
+   62.5,
+   57.5,
+   58
+  ],
+  [
+   58,
+   60,
+   57,
+   59.5
+  ],
+  [
+   59.5,
+   60,
+   55,
+   55.5
+  ],
+  [
+   55.5,
+   56.5,
+   52.5,
+   53
+  ],
+  [
+   53,
+   55.5,
+   52,
+   55
+  ],
+  [
+   55,
+   58,
+   54.5,
+   57.5
+  ],
+  [
+   57.5,
+   60,
+   56.5,
+   59.5
+  ],
+  [
+   59.5,
+   62.5,
+   58,
+   58.5
+  ],
+  [
+   58.5,
+   59.5,
+   56,
+   56.5
+  ],
+  [
+   56.5,
+   57,
+   53.5,
+   54
+  ],
+  [
+   54,
+   56,
+   53,
+   55.5
+  ],
+  [
+   55.5,
+   56,
+   51,
+   51.5
+  ],
+  [
+   51.5,
+   52.5,
+   49.5,
+   50
+  ],
+  [
+   50,
+   51,
+   48,
+   48.5
+  ],
+  [
+   48.5,
+   50.5,
+   48,
+   50
+  ],
+  [
+   50,
+   50.5,
+   46.5,
+   47
+  ]
+ ],
+ "fails": [
+  "On sideways days price sits on the line like a cat on a wall. Every touch is a small loss plus charges.",
+  "The bounce off VWAP is often tiny. A few points do not cover lost time value and the buying-selling gap.",
+  "If your app draws VWAP on the index itself, there is no real volume behind it. Different apps show different lines."
+ ],
+ "evidence": "A US study reported good results from a simple VWAP rule, but later independent re-runs got far weaker ones. We found no independent test on Indian index options.",
+ "emotion": "Price grazes the line and you jump in before the candle closes. It fails. You take the next touch, and the one after. By evening, you have traded the line all day, or it has traded you.",
+ "quiz": {
+  "q": "Why should an index's VWAP come from its futures chart?",
+  "options": [
+   "Futures are cheaper to trade",
+   "An index has no trading volume of its own",
+   "It makes the line smoother"
+  ],
+  "answer": 1,
+  "why": "VWAP weighs each price by how much was traded. Nobody can buy the index number itself, so the volume comes from its futures."
+ },
+ "short": "Price climbs to the day's average and gets refused",
+ "seo": {
+  "title": "VWAP Pullback Strategy Explained | Yuktrix",
+  "description": "VWAP is the average price paid today. See what happens when price climbs back to it, with exact rules for entry, stop and exit in plain English."
+ },
+ "plan": {
+  "window": "9:45 am to 2:15 pm IST.",
+  "chart": "The index futures on 5-minute candles, because the index itself has no volume. VWAP starts fresh at 9:15 am every day.",
+  "setup": [
+   "At least six candles in a row have closed below VWAP.",
+   "VWAP is lower than it was six candles ago.",
+   "Price climbs until a candle's high touches or crosses VWAP.",
+   "Closes have crossed VWAP no more than twice today."
+  ],
+  "entry": "Buy when the candle that touched VWAP, or the next one, falls and closes below it. For calls, which gain on rises, flip every rule. At most two trades a day.",
+  "buy": "A put one strike in the money: the strike, its fixed price, is just above the index. Expect roughly 60 paise per index point, with less melting. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The futures trade above the top of the candle that touched VWAP. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, on the same futures chart.",
+  "timeExit": "After 40 minutes if price is not halfway to the target, and by 3:00 pm. Hovering near VWAP is slow, and slow is costly for a buyer.",
+  "skip": [
+   "VWAP is flat and price keeps crossing it. The market is going sideways.",
+   "Price has already come back to VWAP three times today. Each touch means less.",
+   "Two VWAP trades have already lost today."
+  ]
+ },
+ "follows": [
+  "Keep the average correct, minute by minute",
+  "Wait for the close, ignore the touch",
+  "Stop after two trades a day"
+ ],
+ "decides": [
+  "Whether today is a sideways day",
+  "How many crossings are too many"
+ ],
+ "steps": [
+  {
+   "upto": 5,
+   "title": "The day's average, drawn",
+   "text": "The curved line is the average price paid so far today. Pink candles have pulled price under it, so today's average buyer is losing. What will he do if price climbs back?",
+   "marks": []
+  },
+  {
+   "upto": 9,
+   "title": "Sellers run the shop",
+   "text": "Every candle closes below the line, and the line itself slopes down. So the rule now thinks only about falls. It buys nothing yet, and waits for price to climb back.",
+   "marks": []
+  },
+  {
+   "upto": 12,
+   "title": "The guest is refused",
+   "text": "Price climbs up, touches the line, and a pink candle closes below it. Turned away, like a guest who forgot the invitation card. The rule buys a put at that close.",
+   "marks": [
+    {
+     "type": "point",
+     "at": 11,
+     "y": 61.3,
+     "tone": "note",
+     "label": "Touches VWAP"
+    },
+    {
+     "type": "point",
+     "at": 11,
+     "y": 58.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 14,
+   "title": "Near stop, farther target",
+   "text": "We leave if price trades above the candle that touched the line. That exit is called the stop. The target is twice as far below. Both were known before buying.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62.5,
+     "from": 11,
+     "to": 16,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 50.5,
+     "from": 11,
+     "to": 16,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "A tidy ending",
+   "text": "The target is reached, because this is a drawing and drawings cooperate. On sideways days price crosses the line again and again, and this trade loses each time.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 62.5,
+     "from": 11,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 50.5,
+     "from": 11,
+     "to": 22,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 16,
+     "y": 50.5,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "name": "VWAP",
+   "values": [
+    69,
+    67.6,
+    66.8,
+    66,
+    64.9,
+    64.1,
+    63.3,
+    62.4,
+    61.8,
+    61.6,
+    61.4,
+    61.3,
+    61.1,
+    60.7,
+    60.5,
+    60,
+    59.5,
+    59,
+    58.7,
+    58.3
+   ]
+  }
+ ]
+}

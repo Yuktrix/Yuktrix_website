@@ -1,0 +1,398 @@
+{
+ "slug": "market-structure",
+ "group": "smc",
+ "name": "Market structure",
+ "alsoCalled": "Break of structure, change of character, market structure shift, price action",
+ "idea": "Markets move like stairs, and a falling one keeps making lower tops and lower bottoms. People watch for the first step that breaks the pattern, then wait for a second one before joining in.",
+ "analogy": "You are climbing down a stepwell, each landing lower than the last. One step up past a landing may mean you have turned round, or only gone back up for a selfie. Pass the next landing too, and you are probably climbing out.",
+ "why": "Believers say big traders cannot finish buying in one go, so price moves in steps, and each broken step shows who is winning. The catch: no chart shows who was trading, and many first breaks go nowhere.",
+ "candles": [
+  [
+   78,
+   79,
+   74.5,
+   75
+  ],
+  [
+   75,
+   76,
+   71,
+   72
+  ],
+  [
+   72,
+   73,
+   67,
+   68
+  ],
+  [
+   68,
+   72,
+   67.8,
+   71.5
+  ],
+  [
+   71.5,
+   75,
+   71,
+   74
+  ],
+  [
+   74,
+   74.6,
+   70,
+   70.5
+  ],
+  [
+   70.5,
+   71,
+   64,
+   64.5
+  ],
+  [
+   64.5,
+   65.5,
+   59,
+   60
+  ],
+  [
+   60,
+   61,
+   55,
+   56
+  ],
+  [
+   56,
+   57,
+   52,
+   53.5
+  ],
+  [
+   53.5,
+   58,
+   53,
+   57.5
+  ],
+  [
+   57.5,
+   62,
+   57,
+   61
+  ],
+  [
+   61,
+   63,
+   59,
+   59.5
+  ],
+  [
+   59.5,
+   60,
+   53,
+   54
+  ],
+  [
+   54,
+   55,
+   48,
+   49
+  ],
+  [
+   49,
+   50,
+   44,
+   46
+  ],
+  [
+   46,
+   52,
+   45.5,
+   51.5
+  ],
+  [
+   51.5,
+   58,
+   51,
+   57
+  ],
+  [
+   57,
+   65.5,
+   56.5,
+   65
+  ],
+  [
+   65,
+   67,
+   63,
+   64
+  ],
+  [
+   64,
+   64.5,
+   60,
+   60.5
+  ],
+  [
+   60.5,
+   61,
+   57,
+   59
+  ],
+  [
+   59,
+   63.5,
+   58.5,
+   63
+  ],
+  [
+   63,
+   69.5,
+   62.5,
+   69
+  ],
+  [
+   69,
+   75,
+   68,
+   74
+  ],
+  [
+   74,
+   80,
+   73,
+   79
+  ],
+  [
+   79,
+   81,
+   76,
+   77
+  ],
+  [
+   77,
+   86,
+   76.5,
+   85
+  ],
+  [
+   85,
+   95,
+   84.5,
+   94
+  ]
+ ],
+ "fails": [
+  "A swing top is confirmed two candles late, so charts marked in the evening look far cleaner than they did live.",
+  "In a sideways market every wiggle is a CHoCH. Each one costs charges, lost time value and the gap between buying and selling price.",
+  "By the time the second break arrives, the easy part of the move is often over and the option already costs more."
+ ],
+ "evidence": "We looked for an independent test of these rules on Indian index options and found none. Treat it as a claim, and test it yourself before trusting it with money.",
+ "emotion": "The CHoCH candle has just closed. Your finger says the train is leaving, so you buy before the higher bottom forms. Then the usual dip comes, and you move the stop a little lower. Just this once.",
+ "quiz": {
+  "q": "A market has been falling. For the first time, price closes above the last lower top. What is that?",
+  "options": [
+   "A BOS, so buy a call now",
+   "A CHoCH, a hint that still needs confirming",
+   "Proof that big institutions are buying"
+  ],
+  "answer": 1,
+  "why": "The first break against the trend is only a hint. The rule waits for a higher bottom and a second break."
+ },
+ "short": "Spot the moment a falling market starts to turn",
+ "seo": {
+  "title": "Market Structure: BOS and CHoCH Explained | Yuktrix",
+  "description": "What BOS and CHoCH really mean, shown candle by candle. Learn the entry, stop and exit rules in five minutes, and the spot where many people slip."
+ },
+ "plan": {
+  "window": "9:45 am to 2:00 pm IST. No new trade after 2:00 pm.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Swing top: a candle higher than the two before it and two after (our choice). Swing bottom: the reverse.",
+   "The last two swing tops are falling, and so are the last two swing bottoms.",
+   "A 5-minute candle closes above the latest swing top. That is the CHoCH.",
+   "Then a new swing top forms, followed by a swing bottom above the lowest low."
+  ],
+  "entry": "Buy when a 5-minute candle closes above that new top. One try per signal. Skip it if the close is over one average candle above (average height, last 10). For puts, which gain on falls, flip everything.",
+  "buy": "A call one strike in the money: its strike (the fixed price) sits just below the index. It moves roughly 60 paise per index point and melts less. A far, cheap strike needs a much bigger move to break even.",
+  "stop": "The index trades below the higher bottom. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid, even with the index stop untouched.",
+  "target": "Twice the distance from entry to stop, measured on the index.",
+  "timeExit": "After 45 minutes if the index has not covered half the way to the target. Out of everything by 3:00 pm, because an option loses value every minute it waits.",
+  "skip": [
+   "The stop is over three average candles away. The loss per lot becomes too big.",
+   "The index has crossed its 9:15 to 9:45 midpoint four times or more. No trend to turn.",
+   "A Reserve Bank, Budget or election-result announcement is due within the hour.",
+   "One lot would risk more than the rupee loss you fixed before the market opened."
+  ]
+ },
+ "follows": [
+  "Mark every top and bottom the same way",
+  "Wait for the second break before buying",
+  "Sell at the stop without a discussion"
+ ],
+ "decides": [
+  "How big a swing must be before it counts",
+  "Fixing that definition once, and leaving it alone"
+ ],
+ "steps": [
+  {
+   "upto": 6,
+   "title": "A market going downstairs",
+   "text": "Pink candles fall, blue candles rise. Here, each climb stops lower than the last. We marked the latest top and bottom. One of these lines is about to break, and it matters which.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 67,
+     "from": 2,
+     "to": 8,
+     "tone": "note",
+     "label": "Last bottom"
+    },
+    {
+     "type": "level",
+     "y": 75,
+     "from": 4,
+     "to": 8,
+     "tone": "note",
+     "label": "Last top"
+    }
+   ]
+  },
+  {
+   "upto": 15,
+   "title": "BOS: still going down",
+   "text": "Price closes below the last bottom, then below the next one. Each is called a break of structure, or BOS. Sellers are in charge, so this is no place for hoping.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 67,
+     "from": 2,
+     "to": 7,
+     "tone": "note",
+     "label": "BOS"
+    },
+    {
+     "type": "level",
+     "y": 52,
+     "from": 9,
+     "to": 15,
+     "tone": "note",
+     "label": "BOS"
+    },
+    {
+     "type": "level",
+     "y": 63,
+     "from": 12,
+     "to": 17,
+     "tone": "note",
+     "label": "Lower top"
+    }
+   ]
+  },
+  {
+   "upto": 19,
+   "title": "CHoCH: the first hint",
+   "text": "For the first time, a blue candle closes above the last lower top. That is a change of character, CHoCH for short. Tempting, but it is only a hint, and many hints fail.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 63,
+     "from": 12,
+     "to": 20,
+     "tone": "note",
+     "label": "CHoCH"
+    },
+    {
+     "type": "point",
+     "at": 18,
+     "y": 65,
+     "tone": "note",
+     "label": "Closed above"
+    }
+   ]
+  },
+  {
+   "upto": 24,
+   "title": "The second step up",
+   "text": "Price dips but stops at a higher bottom. Then a blue candle closes above the new top. Now the rule acts: it buys a call, an option that gains when the market rises.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 67,
+     "from": 19,
+     "to": 25,
+     "tone": "note",
+     "label": "New top"
+    },
+    {
+     "type": "point",
+     "at": 21,
+     "y": 57,
+     "tone": "note",
+     "label": "Higher bottom"
+    },
+    {
+     "type": "point",
+     "at": 23,
+     "y": 69,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 26,
+   "title": "Decide the exits first",
+   "text": "The stop is where you admit you were wrong. Here it is the higher bottom. The target is twice as far away. Both are fixed before buying, while your head is cool.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 57,
+     "from": 21,
+     "to": 28,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 93,
+     "from": 23,
+     "to": 28,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 29,
+   "title": "One drawing, remember",
+   "text": "Price takes a breath, then reaches the target. Lovely, but we drew it that way. On a real day the same picture often falls straight back through the stop.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 57,
+     "from": 21,
+     "to": 31,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 93,
+     "from": 23,
+     "to": 31,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 28,
+     "y": 93,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

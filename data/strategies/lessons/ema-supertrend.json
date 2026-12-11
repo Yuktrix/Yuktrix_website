@@ -1,0 +1,399 @@
+{
+ "slug": "ema-supertrend",
+ "group": "classic",
+ "name": "EMA and Supertrend",
+ "alsoCalled": "9/21 EMA crossover, Supertrend strategy, trend-following system, buy-sell indicator",
+ "idea": "A moving average (EMA) is the average of recent prices, and Supertrend is a line that trails behind price. When they agree that the market is falling, you follow them down until price turns.",
+ "analogy": "One cold morning is not winter. When this week's average drops below this month's, your mother brings out the sweaters. She is always a few days late, and sometimes it is hot again before the naphthalene smell goes.",
+ "why": "Believers say trends carry on, so arriving late is fine. Over months, across many markets, there is real support for that. Over minutes it is far weaker, and these lines hold nothing new, only past prices made smooth.",
+ "candles": [
+  [
+   76,
+   79,
+   75,
+   78.5
+  ],
+  [
+   78.5,
+   80,
+   77,
+   77.5
+  ],
+  [
+   77.5,
+   81,
+   77,
+   80.5
+  ],
+  [
+   80.5,
+   83,
+   79.5,
+   82.5
+  ],
+  [
+   82.5,
+   84,
+   80.5,
+   81
+  ],
+  [
+   81,
+   84.5,
+   80.5,
+   84
+  ],
+  [
+   84,
+   86,
+   82.5,
+   83
+  ],
+  [
+   83,
+   84,
+   80,
+   80.5
+  ],
+  [
+   80.5,
+   83.5,
+   80,
+   83
+  ],
+  [
+   83,
+   83.5,
+   78.5,
+   79
+  ],
+  [
+   79,
+   80,
+   75,
+   75.5
+  ],
+  [
+   75.5,
+   77.5,
+   74,
+   77
+  ],
+  [
+   77,
+   77.5,
+   72,
+   72.5
+  ],
+  [
+   72.5,
+   74,
+   69,
+   69.5
+  ],
+  [
+   69.5,
+   72,
+   68.5,
+   71
+  ],
+  [
+   71,
+   71.5,
+   66,
+   66.5
+  ],
+  [
+   66.5,
+   68,
+   63.5,
+   64
+  ],
+  [
+   64,
+   66.5,
+   63,
+   66
+  ],
+  [
+   66,
+   66.5,
+   60.5,
+   61
+  ],
+  [
+   61,
+   62,
+   57,
+   57.5
+  ],
+  [
+   57.5,
+   60,
+   56.5,
+   59.5
+  ],
+  [
+   59.5,
+   60,
+   54.5,
+   55
+  ],
+  [
+   55,
+   56.5,
+   52,
+   53
+  ],
+  [
+   53,
+   57,
+   52.5,
+   56.5
+  ],
+  [
+   56.5,
+   60,
+   56,
+   59.5
+  ],
+  [
+   59.5,
+   64,
+   59,
+   63
+  ]
+ ],
+ "fails": [
+  "In sideways markets the lines cross back and forth like relatives at a wedding buffet. Each cross is a small loss plus charges.",
+  "It is late by design. By the signal the put already costs more, and an ordinary bounce hits you first.",
+  "Changing 9 and 21 to whatever suited last month looks clever and rarely lasts."
+ ],
+ "evidence": "Research on Indian indices found that short moving averages trade so often that costs bite. We found no independent evidence for Supertrend on five-minute index options.",
+ "emotion": "Three small losses in one dull week. You switch the indicator off, or fiddle with its settings. The next morning a long, clean trend begins, and you watch it as a spectator.",
+ "quiz": {
+  "q": "Why does this method often buy after much of the fall has happened?",
+  "options": [
+   "The broker is slow",
+   "The lines are built from past prices",
+   "The settings are wrong"
+  ],
+  "answer": 1,
+  "why": "An average can move only after price does. Faster settings are less late, but they give more false alarms."
+ },
+ "short": "Follow the trend, late in and late out",
+ "seo": {
+  "title": "EMA Crossover and Supertrend Explained | Yuktrix",
+  "description": "Why moving averages and Supertrend are always late, and why people use them anyway. Exact 9/21 EMA rules, drawn candle by candle in plain words."
+ },
+ "plan": {
+  "window": "9:45 am to 2:15 pm IST.",
+  "chart": "The index on 5-minute candles. EMAs of 9 and 21 candles, on closing prices. Supertrend set to 10 candles with a multiplier of 3. Let them run across days, so they are ready at 9:15.",
+  "setup": [
+   "The 9 EMA is below the 21 EMA.",
+   "The last close is below the Supertrend line.",
+   "The 21 EMA is lower than it was five candles ago, so it is not flat.",
+   "This is the first candle on which all of that is true."
+  ],
+  "entry": "Buy at the close of that first candle. For calls, which gain on rises, flip every rule. One entry per flip: no second one until both averages have crossed back and crossed again.",
+  "buy": "A put one strike in the money. Its strike, or fixed price, is just above the index. It moves roughly 60 paise per index point and less of it melts. Far, cheap strikes need much more movement to break even.",
+  "stop": "A candle closes above the Supertrend line or the 9 EMA, whichever comes first. Sell at once. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "None. The exit is the first candle that closes above the 9 EMA.",
+  "timeExit": "By 3:00 pm. Sooner if, within 40 minutes, the index has not moved one average candle your way. Slow trends lose to time value, the part of the price that melts.",
+  "skip": [
+   "The averages have crossed three or more times today. The market is sideways.",
+   "The entry candle is over five average candles below the day's last swing top (peak). Too late.",
+   "The index opened with a big gap, which throws the averages off for an hour."
+  ]
+ },
+ "follows": [
+  "Recalculate every line after every candle",
+  "Enter once per flip, never twice",
+  "Hold until the exit line says so"
+ ],
+ "decides": [
+  "Whether today is trending or sideways",
+  "Leaving the settings alone after a bad week"
+ ],
+ "steps": [
+  {
+   "upto": 7,
+   "title": "Three lines, all cheerful",
+   "text": "Blue candles lead price up. EMA 9 and EMA 21 are averages of recent prices, one fast, one slow. Supertrend follows below like a cautious parent. All three say up, for now.",
+   "marks": []
+  },
+  {
+   "upto": 12,
+   "title": "The mood changes",
+   "text": "Price falls below both averages. But the fast average is still above the slow one, and Supertrend has not switched sides. The rule needs everyone to agree, so it waits.",
+   "marks": []
+  },
+  {
+   "upto": 14,
+   "title": "Everybody finally agrees",
+   "text": "Supertrend flips above price, and the fast average is now below the slow one. The rule buys a put, which gains on falls. Notice how much of the fall it has already missed.",
+   "marks": [
+    {
+     "type": "point",
+     "at": 13,
+     "y": 69.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    },
+    {
+     "type": "level",
+     "y": 76,
+     "from": 13,
+     "to": 16,
+     "tone": "bad",
+     "label": "First stop"
+    }
+   ]
+  },
+  {
+   "upto": 19,
+   "title": "No target, only patience",
+   "text": "The first stop, an exit in case we are wrong, is just above. There is no target. The rule stays until a candle closes above the fast average, which follows price down.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 76,
+     "from": 13,
+     "to": 21,
+     "tone": "bad",
+     "label": "First stop"
+    }
+   ]
+  },
+  {
+   "upto": 23,
+   "title": "The moment of temptation",
+   "text": "This is the lowest price of the trade, and your hands want to grab it. But nobody rings a bell at the bottom, so the rule, knowing nothing, holds on.",
+   "marks": [
+    {
+     "type": "point",
+     "at": 22,
+     "y": 52,
+     "tone": "note",
+     "label": "Lowest point"
+    }
+   ]
+  },
+  {
+   "upto": 26,
+   "title": "Late in, late out",
+   "text": "A blue candle closes above the fast average, and the rule leaves. In this drawing it kept just over a third of the fall after entry. That is the fee for following.",
+   "marks": [
+    {
+     "type": "point",
+     "at": 25,
+     "y": 63,
+     "tone": "note",
+     "label": "Exit"
+    },
+    {
+     "type": "point",
+     "at": 13,
+     "y": 69.5,
+     "tone": "note",
+     "label": "Entry"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "name": "EMA 9",
+   "values": [
+    75.2,
+    75.7,
+    76.6,
+    77.8,
+    78.4,
+    79.6,
+    80.2,
+    80.3,
+    80.8,
+    80.5,
+    79.5,
+    79,
+    77.7,
+    76,
+    75,
+    73.3,
+    71.5,
+    70.4,
+    68.5,
+    66.3,
+    64.9,
+    63,
+    61,
+    60.1,
+    60,
+    60.6
+   ]
+  },
+  {
+   "name": "EMA 21",
+   "values": [
+    72.6,
+    73,
+    73.7,
+    74.5,
+    75.1,
+    75.9,
+    76.5,
+    76.9,
+    77.5,
+    77.6,
+    77.4,
+    77.4,
+    76.9,
+    76.3,
+    75.8,
+    74.9,
+    73.9,
+    73.2,
+    72.1,
+    70.8,
+    69.8,
+    68.4,
+    67,
+    66.1,
+    65.5,
+    65.2
+   ]
+  },
+  {
+   "name": "Supertrend",
+   "values": [
+    66.5,
+    68.1,
+    68.5,
+    70.7,
+    71.7,
+    71.8,
+    73.6,
+    73.6,
+    73.6,
+    73.6,
+    73.6,
+    73.6,
+    85.7,
+    83.8,
+    82.3,
+    81.3,
+    78.4,
+    77.2,
+    76.5,
+    72.7,
+    71.2,
+    70.5,
+    67.5,
+    67.5,
+    67.5,
+    67.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "slug": "breaker-block",
+ "group": "smc",
+ "name": "Breaker block",
+ "alsoCalled": "Failed order block, flipped zone, support turned resistance",
+ "idea": "A breaker is a zone where price was supposed to bounce, but fell straight through. When price climbs back up to it, people expect sellers there, so the old floor becomes a ceiling.",
+ "analogy": "Your uncle bought a flat at 50 lakh and it fell to 45. He has ruined every family dinner since. The day someone offers 50, he sells. If the whole building bought at 50, that price is a ceiling.",
+ "why": "Believers say people trapped in the zone sell the moment they get their money back, and big sellers defend it. The first half is plain human nature. How strong it is, and whether it covers your costs, is unknown.",
+ "candles": [
+  [
+   48,
+   50,
+   47,
+   49.5
+  ],
+  [
+   49.5,
+   53,
+   49,
+   52.5
+  ],
+  [
+   52.5,
+   56,
+   52,
+   55
+  ],
+  [
+   55,
+   57,
+   53.5,
+   54
+  ],
+  [
+   54,
+   54.5,
+   50.5,
+   51
+  ],
+  [
+   51,
+   52,
+   48.5,
+   49
+  ],
+  [
+   49,
+   55,
+   48.8,
+   54.5
+  ],
+  [
+   54.5,
+   60,
+   54,
+   59.5
+  ],
+  [
+   59.5,
+   63,
+   58.5,
+   62
+  ],
+  [
+   62,
+   64.5,
+   60.5,
+   61.5
+  ],
+  [
+   61.5,
+   62,
+   58,
+   58.5
+  ],
+  [
+   58.5,
+   59.5,
+   56,
+   57
+  ],
+  [
+   57,
+   57.5,
+   52.5,
+   53
+  ],
+  [
+   53,
+   53.5,
+   49,
+   49.8
+  ],
+  [
+   49.8,
+   52,
+   48.6,
+   51.5
+  ],
+  [
+   51.5,
+   52,
+   44.5,
+   45
+  ],
+  [
+   45,
+   45.5,
+   41.5,
+   42
+  ],
+  [
+   42,
+   43.5,
+   40,
+   43
+  ],
+  [
+   43,
+   46,
+   42.5,
+   45.5
+  ],
+  [
+   45.5,
+   48,
+   45,
+   47.5
+  ],
+  [
+   47.5,
+   50.5,
+   47,
+   48.7
+  ],
+  [
+   48.7,
+   49.5,
+   45,
+   45.5
+  ],
+  [
+   45.5,
+   46,
+   43.5,
+   44
+  ],
+  [
+   44,
+   45,
+   42.5,
+   44.5
+  ],
+  [
+   44.5,
+   47.5,
+   44,
+   47
+  ],
+  [
+   47,
+   50,
+   46.5,
+   49.5
+  ],
+  [
+   49.5,
+   52.5,
+   49,
+   52
+  ]
+ ],
+ "fails": [
+  "It needs a zone, a failure and a return, so signals are rare. Bored people loosen the rule until everything qualifies.",
+  "By the time price returns, the fall is often half done and the put is already costly.",
+  "A sharp rebound can jump right through the zone, so you get out at a worse price than planned."
+ ],
+ "evidence": "A New York Fed study found that published support and resistance levels had some value within the day in currencies. It did not test breakers, and we found nothing that did.",
+ "emotion": "You bought calls, betting on a bounce at that zone, and it has just broken. You call it a discount and buy more. That very candle was the rule's first sign to look the other way.",
+ "quiz": {
+  "q": "What turns an order block into a breaker?",
+  "options": [
+   "Price touches it twice",
+   "A candle closes clearly through it",
+   "It gets more than an hour old"
+  ],
+  "answer": 1,
+  "why": "A breaker is a zone that failed. A touch is only a visit. A clear close through it is the failure."
+ },
+ "short": "A floor that broke, and now acts like a ceiling",
+ "seo": {
+  "title": "Breaker Block Explained Simply | Yuktrix",
+  "description": "What happens when an order block fails? See a breaker block form step by step, with exact rules, and watch one example lose exactly as planned."
+ },
+ "plan": {
+  "window": "10:00 am to 2:15 pm IST.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Today's order block: the last falling candle, low to open, before price closed above a swing top (peak).",
+   "Later, a 5-minute candle closes below the zone, its body at least 1.5 times the average of the previous 10.",
+   "Within 12 candles, price climbs back and touches the zone.",
+   "No candle has closed above the top of the zone since the break."
+  ],
+  "entry": "Buy when a candle that touched the zone, or the next one, falls and closes below the zone. People differ on which candle is the breaker. The failed order block is our choice. For calls, flip every rule.",
+  "buy": "A put one strike in the money. Strike means the option's fixed price, here just above the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need much more movement to break even.",
+  "stop": "The index trades above the top of the zone. Sell at once, even at an ugly price. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, measured on the index.",
+  "timeExit": "After 45 minutes if the index is not halfway to the target, and by 3:00 pm. A put kept waiting loses value by itself.",
+  "skip": [
+   "The climb back to the zone is faster than the fall was.",
+   "The zone has been crossed both ways more than once. It is only noise now.",
+   "The index is within one average candle of the day's low, where bounces are common."
+  ]
+ },
+ "follows": [
+  "Remember each zone and notice when it fails",
+  "Wait for price to return and be refused",
+  "Take the small loss without arguing"
+ ],
+ "decides": [
+  "What counts as a clear break, in numbers",
+  "Which candle to call the breaker"
+ ],
+ "steps": [
+  {
+   "upto": 6,
+   "title": "A zone worth remembering",
+   "text": "Price rises on blue candles, then dips on pink ones. Remember the last pink candle, now shaded. People are about to trust this little zone. A few steps later, they will regret it.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 5,
+     "to": 7,
+     "low": 48.5,
+     "high": 51,
+     "tone": "note",
+     "label": "Last pink candle"
+    }
+   ]
+  },
+  {
+   "upto": 10,
+   "title": "Everyone loves the zone",
+   "text": "Price shoots up past the old top. The last pink candle before such a rise is called an order block. Buyers now plan to buy there again if price returns.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 5,
+     "to": 12,
+     "low": 48.5,
+     "high": 51,
+     "tone": "note",
+     "label": "Order block"
+    },
+    {
+     "type": "level",
+     "y": 57,
+     "from": 3,
+     "to": 9,
+     "tone": "note",
+     "label": "Old top"
+    }
+   ]
+  },
+  {
+   "upto": 16,
+   "title": "The floor gives way",
+   "text": "Price comes back and bounces weakly. Then a big pink candle closes below the zone, and everyone who bought there is losing. The floor has flipped into a ceiling, or so people hope.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 5,
+     "to": 18,
+     "low": 48.5,
+     "high": 51,
+     "tone": "bad",
+     "label": "Broken zone"
+    },
+    {
+     "type": "point",
+     "at": 15,
+     "y": 45,
+     "tone": "note",
+     "label": "Closed below"
+    }
+   ]
+  },
+  {
+   "upto": 22,
+   "title": "Turned away at the door",
+   "text": "Price climbs back into the zone. A pink candle touches it and closes below, refused entry. The rule buys a put, which gains value as the market drops.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 5,
+     "to": 23,
+     "low": 48.5,
+     "high": 51,
+     "tone": "note",
+     "label": "Breaker block"
+    },
+    {
+     "type": "point",
+     "at": 21,
+     "y": 45.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 24,
+   "title": "Exits before excitement",
+   "text": "If price gets above the zone, the flip was false, so that is our stop, the line where we leave. The target is twice as far below where we bought.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 51,
+     "from": 21,
+     "to": 26,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 34.5,
+     "from": 21,
+     "to": 26,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 27,
+   "title": "This one loses",
+   "text": "Price pushes up through the zone as if it were not there, and the rule sells. A small planned loss, taken without drama. That is what following a rule looks like.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 51,
+     "from": 21,
+     "to": 29,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 34.5,
+     "from": 21,
+     "to": 29,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 26,
+     "y": 51,
+     "tone": "bad",
+     "label": "Stop hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

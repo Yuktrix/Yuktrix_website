@@ -1,0 +1,339 @@
+{
+ "slug": "expiry-momentum",
+ "group": "options",
+ "name": "Expiry-day momentum",
+ "alsoCalled": "Zero to hero, hero zero, gamma blast, 0DTE option buying",
+ "idea": "On an option's last day it becomes very cheap, and a sudden jump in the index can turn a few rupees into many. Most of the time no jump comes and it ends at zero, so we show it losing.",
+ "analogy": "You buy ice on a May afternoon for a party across town. It is cheap because it is already melting. If the road is clear, you are a hero. One traffic jam, and you arrive with a bag of water.",
+ "why": "Believers say option sellers get trapped on expiry day and the rush sends prices flying. It does happen, and those are the screenshots you are shown. But cheap here is no discount. It usually ends at zero.",
+ "candles": [
+  [
+   55,
+   57,
+   53,
+   56
+  ],
+  [
+   56,
+   58.5,
+   55,
+   57.5
+  ],
+  [
+   57.5,
+   59,
+   55.5,
+   56
+  ],
+  [
+   56,
+   57,
+   52,
+   52.5
+  ],
+  [
+   52.5,
+   54,
+   50.5,
+   53.5
+  ],
+  [
+   53.5,
+   56,
+   53,
+   55.5
+  ],
+  [
+   55.5,
+   58.8,
+   55,
+   58
+  ],
+  [
+   58,
+   58.5,
+   54.5,
+   55
+  ],
+  [
+   55,
+   56,
+   51.5,
+   52
+  ],
+  [
+   52,
+   53.5,
+   50.2,
+   53
+  ],
+  [
+   53,
+   55,
+   52,
+   54.5
+  ],
+  [
+   54.5,
+   56,
+   53,
+   53.5
+  ],
+  [
+   53.5,
+   54,
+   51,
+   51.5
+  ],
+  [
+   51.5,
+   52,
+   47,
+   47.5
+  ],
+  [
+   47.5,
+   48,
+   44.5,
+   45
+  ],
+  [
+   45,
+   47,
+   44,
+   46.5
+  ],
+  [
+   46.5,
+   49.5,
+   46,
+   49
+  ],
+  [
+   49,
+   50,
+   47.5,
+   48
+  ],
+  [
+   48,
+   52.4,
+   47.5,
+   51.5
+  ],
+  [
+   51.5,
+   53,
+   50.6,
+   52.5
+  ],
+  [
+   52.5,
+   54,
+   51.5,
+   53.5
+  ],
+  [
+   53.5,
+   54.5,
+   52,
+   52.5
+  ],
+  [
+   52.5,
+   53.5,
+   51.5,
+   53
+  ]
+ ],
+ "fails": [
+  "The option loses its remaining value within hours, so being right ten minutes late is the same as being wrong.",
+  "Cheap hides the cost. A 50 paise gap between buying and selling price on a three-rupee option is a sixth of your money.",
+  "One win teaches the wrong lesson. People raise the size until one normal zero wipes out all the earlier wins."
+ ],
+ "evidence": "SEBI found 59% of index option turnover in the year to March 2026 was on expiry day, and nearly nine in ten individuals trading derivatives lost money. A US study found same-day option buyers lost on average.",
+ "emotion": "Around 2:30 pm, after a losing day. One trade can fix it, says a calm, reasonable voice. You put everything that is left into one cheap strike. The voice was yours.",
+ "quiz": {
+  "q": "Why is a far strike so cheap on expiry afternoon?",
+  "options": [
+   "It is on discount and due to rise",
+   "Sellers have made a mistake",
+   "It will most likely be worth nothing in a few hours"
+  ],
+  "answer": 2,
+  "why": "The low price reflects the low chance. It is a lottery ticket bought minutes before the draw."
+ },
+ "short": "The cheap last-day option, and why it is cheap",
+ "seo": {
+  "title": "Zero to Hero Expiry Strategy Explained | Yuktrix",
+  "description": "Why expiry-day options are so cheap, shown with a trade that loses. The exact rules, the hard time limit, and the 2:30 pm mistake people repeat."
+ },
+ "plan": {
+  "window": "Expiry day only. Range from 12:30 to 1:30 pm IST, entries from 1:30 to 2:30 pm.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "It is expiry day for the index you are watching.",
+   "The 12:30 to 1:30 pm range is no taller than 0.5% of the index (our choice of quiet).",
+   "The full amount paid is within one day's fixed rupee loss limit, because all of it can vanish."
+  ],
+  "entry": "Buy a put when a 5-minute candle closes below the range with a body at least 1.5 times the average of the last 10. Buy a call when one closes above the same way. One trade, no second try.",
+  "buy": "One strike (fixed price) in the money, so it already has some real value: a put for a fall, a call for a rise. The popular far, two-rupee strike needs a long run in minutes to be worth anything.",
+  "stop": "The index trades past the far end of the breakout candle (its top, for a put). Sell at once. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, on the index. Take it. On expiry day a gain can vanish in one candle.",
+  "timeExit": "After 25 minutes if neither stop nor target is hit, and by 2:55 pm. Settlement uses the index's average from 3:00 to 3:30 pm, so a last-minute spike counts for little.",
+  "skip": [
+   "The morning already had one huge move.",
+   "You have lost on any trade today. This is the most common revenge trade there is.",
+   "The gap between buying and selling price is over 3% of the premium.",
+   "The size you want is bigger than your normal size."
+  ]
+ },
+ "follows": [
+  "Refuse a second trade or a bigger size",
+  "Refuse to trade at all after a loss",
+  "Close it on time, hope or no hope"
+ ],
+ "decides": [
+  "Whether to trade expiry day at all",
+  "How much you can lose without chasing it"
+ ],
+ "steps": [
+  {
+   "upto": 12,
+   "title": "One hour of nothing",
+   "text": "Expiry day, 12:30 to 1:30 pm. Blue candle, pink candle, going nowhere, so we box it. Meanwhile every option melts like kulfi, because this is its last day. Then comes a jolt.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 14,
+     "low": 50.2,
+     "high": 59,
+     "tone": "note",
+     "label": "Quiet range"
+    }
+   ]
+  },
+  {
+   "upto": 14,
+   "title": "The jolt",
+   "text": "A big pink candle closes below the box. The rule buys a put, an option that gains on a fall. With only hours to live, its price jumps with every point.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 15,
+     "low": 50.2,
+     "high": 59,
+     "tone": "note",
+     "label": "Quiet range"
+    },
+    {
+     "type": "point",
+     "at": 13,
+     "y": 47.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 15,
+   "title": "Feeling like a genius",
+   "text": "Price drops a little more and the put shoots up. This is when people double their size. The rule sits still: its stop, the exit, and its target were fixed earlier.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 52,
+     "from": 13,
+     "to": 17,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 38.5,
+     "from": 13,
+     "to": 17,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 14,
+     "y": 44.5,
+     "tone": "note",
+     "label": "Excitement"
+    }
+   ]
+  },
+  {
+   "upto": 18,
+   "title": "The slow turn",
+   "text": "Price drifts back towards the box. Now the put is losing twice over, once because the index is rising, and once because the clock is running.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 52,
+     "from": 13,
+     "to": 20,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 38.5,
+     "from": 13,
+     "to": 20,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "Out, as planned",
+   "text": "The index trades above the stop, so the rule sells. A small, planned loss. This is the ordinary ending for this trade, which is why we drew it.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 52,
+     "from": 13,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "point",
+     "at": 18,
+     "y": 52,
+     "tone": "bad",
+     "label": "Stop hit"
+    }
+   ]
+  },
+  {
+   "upto": 23,
+   "title": "And those who hoped",
+   "text": "Price never came back down. A put held to the close would have ended at zero. On expiry day, hope is the most expensive thing on the menu.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 47.5,
+     "from": 13,
+     "to": 25,
+     "tone": "note",
+     "label": "Entry level"
+    },
+    {
+     "type": "point",
+     "at": 22,
+     "y": 53,
+     "tone": "bad",
+     "label": "Put worth nothing"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

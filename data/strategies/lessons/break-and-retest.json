@@ -1,0 +1,357 @@
+{
+ "slug": "break-and-retest",
+ "group": "classic",
+ "name": "Break and retest",
+ "alsoCalled": "Support and resistance flip, role reversal, retest entry, breakout pullback",
+ "idea": "Price keeps bumping into the same ceiling, then breaks through. Instead of chasing it, people wait for price to come back and see if the old ceiling now holds as a floor.",
+ "analogy": "Moving house, you finally shove the stuck door open. Before carrying the fridge through, you push the door again to see if it swings back. The retest is that push. The fridge is your money.",
+ "why": "Believers say people who missed the break buy on the return. That is reasonable, and currency research found some value in such levels within the day. Whether anything is left for an option buyer after costs is another matter.",
+ "candles": [
+  [
+   44,
+   47,
+   43,
+   46.5
+  ],
+  [
+   46.5,
+   50,
+   46,
+   49.5
+  ],
+  [
+   49.5,
+   54,
+   49,
+   53
+  ],
+  [
+   53,
+   56,
+   52,
+   53.5
+  ],
+  [
+   53.5,
+   54,
+   50,
+   50.5
+  ],
+  [
+   50.5,
+   51.5,
+   48,
+   48.5
+  ],
+  [
+   48.5,
+   50,
+   47,
+   49.5
+  ],
+  [
+   49.5,
+   53,
+   49,
+   52.5
+  ],
+  [
+   52.5,
+   55.8,
+   52,
+   54
+  ],
+  [
+   54,
+   54.5,
+   51,
+   51.5
+  ],
+  [
+   51.5,
+   52.5,
+   49.5,
+   50.5
+  ],
+  [
+   50.5,
+   53.5,
+   50,
+   53
+  ],
+  [
+   53,
+   55.5,
+   52,
+   55
+  ],
+  [
+   55,
+   61,
+   54.5,
+   60.5
+  ],
+  [
+   60.5,
+   63,
+   59.5,
+   62
+  ],
+  [
+   62,
+   62.5,
+   59,
+   59.5
+  ],
+  [
+   59.5,
+   60,
+   57,
+   57.5
+  ],
+  [
+   57.5,
+   58,
+   55.2,
+   56.3
+  ],
+  [
+   56.3,
+   59.5,
+   55.8,
+   59
+  ],
+  [
+   59,
+   60.5,
+   57.5,
+   58
+  ],
+  [
+   58,
+   62,
+   57.5,
+   61.5
+  ],
+  [
+   61.5,
+   64,
+   60.5,
+   63.5
+  ],
+  [
+   63.5,
+   64.5,
+   61.5,
+   62
+  ],
+  [
+   62,
+   66,
+   61.5,
+   65.5
+  ],
+  [
+   65.5,
+   68.5,
+   65,
+   68
+  ]
+ ],
+ "fails": [
+  "The strongest breaks never come back, so you miss those and meet the doubtful ones.",
+  "The retest falls through and becomes a failed breakout, usually fast.",
+  "The wait, the retest and the recovery all take time, and an option charges rent by the minute."
+ ],
+ "evidence": "A New York Fed study found that published support and resistance levels helped predict pauses in currency moves within the day. It did not test this trade, its costs, options or India.",
+ "emotion": "The break candle is big, beautiful and running away. You buy its top. Then the ordinary retest arrives, you panic, and you sell your option to the very people following the rule.",
+ "quiz": {
+  "q": "A candle just closed above a ceiling that held twice. What does this method do?",
+  "options": [
+   "Waits for price to come back and hold above it",
+   "Buys at once, before it runs away",
+   "Buys a put, price is too high now"
+  ],
+  "answer": 0,
+  "why": "It pays for confirmation by sometimes missing the trade. Buying the break itself is a different method, with a wider stop."
+ },
+ "short": "Price breaks a ceiling, then comes back to test it",
+ "seo": {
+  "title": "Break and Retest Strategy Explained | Yuktrix",
+  "description": "Price breaks a ceiling. Do you chase it or wait? Learn break and retest step by step, with exact rules and the two ways it often goes wrong."
+ },
+ "plan": {
+  "window": "9:45 am to 2:00 pm IST.",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Two swing tops (higher than two candles each side), heights within a quarter of an average candle (last 10).",
+   "A candle closes above the higher top, our ceiling, with a body at least 1.5 times the previous 10's average.",
+   "Within 10 candles, price returns to within a quarter of an average candle of the ceiling.",
+   "No candle closes more than a quarter of an average candle below the ceiling."
+  ],
+  "entry": "Buy when a rising candle closes above the ceiling within three candles of the retest. For puts, which gain on falls, flip every rule.",
+  "buy": "A call one strike in the money, so its strike (fixed price) is one step under the index. Expect roughly 60 paise per index point, with less melting. A far, cheap strike needs a much bigger move to break even.",
+  "stop": "The index trades below the lowest point of the retest. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "Twice the distance from entry to stop, measured on the index.",
+  "timeExit": "After 45 minutes if the index is not halfway to the target, and by 3:00 pm. A good retest moves away quickly.",
+  "skip": [
+   "The break came on a scheduled announcement.",
+   "Price returns in one big falling candle. That is a failed break, not a retest.",
+   "An obvious ceiling from before the break is closer than the target.",
+   "The level has already been crossed several times today."
+  ]
+ },
+ "follows": [
+  "Let the break go without chasing it",
+  "Measure the touch to the exact point",
+  "Drop the idea if the floor breaks"
+ ],
+ "decides": [
+  "Which ceilings are obvious enough to matter",
+  "How close counts as a touch"
+ ],
+ "steps": [
+  {
+   "upto": 5,
+   "title": "Price meets a ceiling",
+   "text": "Blue candles climb, hit a level, and a pink one drops away. We mark that ceiling. One bump means little. If price bumps its head in the same spot again, things get interesting.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 56,
+     "from": 3,
+     "to": 7,
+     "tone": "note",
+     "label": "Ceiling"
+    }
+   ]
+  },
+  {
+   "upto": 12,
+   "title": "Same spot, same bump",
+   "text": "Price returns and fails at the same height. After two bumps, everyone can see the ceiling. Traders are now crowding around it, waiting to see who blinks first.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 56,
+     "from": 3,
+     "to": 14,
+     "tone": "note",
+     "label": "Ceiling"
+    },
+    {
+     "type": "point",
+     "at": 8,
+     "y": 55.8,
+     "tone": "note",
+     "label": "Second touch"
+    }
+   ]
+  },
+  {
+   "upto": 14,
+   "title": "Through the roof",
+   "text": "A big blue candle closes above the ceiling. Every part of you wants to buy. The rule does not, because many breaks fall straight back down.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 56,
+     "from": 3,
+     "to": 16,
+     "tone": "note",
+     "label": "Ceiling"
+    },
+    {
+     "type": "point",
+     "at": 13,
+     "y": 60.5,
+     "tone": "note",
+     "label": "Break"
+    }
+   ]
+  },
+  {
+   "upto": 19,
+   "title": "The door holds",
+   "text": "Price comes back, touches the old ceiling, and a blue candle closes above it. The ceiling is now a floor. The rule buys a call, an option that gains on a rise.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 56,
+     "from": 3,
+     "to": 20,
+     "tone": "note",
+     "label": "Old ceiling"
+    },
+    {
+     "type": "point",
+     "at": 17,
+     "y": 55.2,
+     "tone": "note",
+     "label": "Retest"
+    },
+    {
+     "type": "point",
+     "at": 18,
+     "y": 59,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 22,
+   "title": "What patience bought",
+   "text": "The lowest point of the retest is the stop, where we leave if wrong. The target is twice as far, upwards. Waiting is what kept the stop so close.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 55.2,
+     "from": 17,
+     "to": 24,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 66.6,
+     "from": 18,
+     "to": 24,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 25,
+   "title": "This one behaved",
+   "text": "Target reached, in a picture we invented. Two things often spoil it in real markets: price never comes back, or it comes back and keeps falling through the floor.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 55.2,
+     "from": 17,
+     "to": 27,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 66.6,
+     "from": 18,
+     "to": 27,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 24,
+     "y": 66.6,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

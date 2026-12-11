@@ -1,0 +1,302 @@
+{
+ "slug": "cpr",
+ "group": "classic",
+ "name": "Central pivot range (CPR)",
+ "alsoCalled": "CPR, pivot points, narrow CPR, floor pivots",
+ "idea": "CPR is a band of three lines worked out from yesterday's high, low and closing price. If price sits below the band, people read the day as weak, and above it as strong.",
+ "analogy": "The idli shop plans today's batter from yesterday's busiest hour, its quietest hour, and how the night ended. A sensible start. But yesterday's sums know nothing about today's rain, or the dosa shop opening across the road.",
+ "why": "Believers say so many people watch these lines that they come true by themselves. There is some sense in that. But with seven or more lines on a chart, price is nearly always close to one, which looks like magic.",
+ "candles": [
+  [
+   62,
+   63.5,
+   60.5,
+   61
+  ],
+  [
+   61,
+   62,
+   59,
+   59.5
+  ],
+  [
+   59.5,
+   60.5,
+   56.5,
+   57
+  ],
+  [
+   57,
+   57.5,
+   54,
+   54.5
+  ],
+  [
+   54.5,
+   55.5,
+   52.5,
+   53
+  ],
+  [
+   53,
+   55,
+   52,
+   54.5
+  ],
+  [
+   54.5,
+   56.5,
+   54,
+   56
+  ],
+  [
+   56,
+   58,
+   55.5,
+   57.5
+  ],
+  [
+   57.5,
+   59.2,
+   56.8,
+   58.2
+  ],
+  [
+   58.2,
+   59.6,
+   56.5,
+   56.8
+  ],
+  [
+   56.8,
+   57.5,
+   54.5,
+   55
+  ],
+  [
+   55,
+   56.5,
+   54,
+   56
+  ],
+  [
+   56,
+   56.5,
+   53,
+   53.5
+  ],
+  [
+   53.5,
+   54,
+   51,
+   51.5
+  ],
+  [
+   51.5,
+   53.5,
+   51,
+   53
+  ],
+  [
+   53,
+   53.5,
+   50,
+   50.5
+  ],
+  [
+   50.5,
+   51.5,
+   49,
+   49.5
+  ],
+  [
+   49.5,
+   50,
+   47.5,
+   48
+  ],
+  [
+   48,
+   50,
+   47.5,
+   49.5
+  ],
+  [
+   49.5,
+   50.5,
+   48.5,
+   49
+  ]
+ ],
+ "fails": [
+  "On many days price hugs the band. Each touch looks like a signal, and each one loses a little.",
+  "A thin band does not promise a big day. If it stays quiet, you have paid for time and received nothing.",
+  "With so many lines, you can always find one that agrees with what you already wanted to do."
+ ],
+ "evidence": "We found nothing independent showing that pivot lines earn back their costs on index options. Treat them as a claim nobody has shown to be true.",
+ "emotion": "Price has sat inside the band for an hour. You are bored, so you buy a call. Then a put. Then a call again. Nothing has moved all morning except your balance.",
+ "quiz": {
+  "q": "What is CPR worked out from?",
+  "options": [
+   "Today's first 15 minutes",
+   "The open option positions",
+   "Yesterday's high, low and close"
+  ],
+  "answer": 2,
+  "why": "All the lines come from yesterday, so they are fixed before the market opens and never move during the day."
+ },
+ "short": "Three lines from yesterday, drawn on today's chart",
+ "seo": {
+  "title": "CPR (Central Pivot Range) Explained | Yuktrix",
+  "description": "CPR in plain words: three lines from yesterday's prices. See how the band is worked out, when the rule buys a put, and why boredom is the danger."
+ },
+ "plan": {
+  "window": "9:30 am to 2:00 pm IST.",
+  "chart": "The index on 5-minute candles. Lines come from yesterday's high, low and close, and the band runs from the lowest of the three lines to the highest.",
+  "setup": [
+   "Middle P = (high+low+close)/3. Line two = (high+low)/2. Line three = 2P minus line two. S1 = 2P minus high.",
+   "The band is thin: at most 10% of yesterday's high-to-low range (our choice).",
+   "At least three candles in a row have closed below the band.",
+   "S1 is at least 1.5 times as far from the entry as the band's top."
+  ],
+  "entry": "Buy when a candle's high touches the bottom of the band, and that candle falls and closes below it. For calls, flip every rule and use R1 = 2P minus yesterday's low.",
+  "buy": "A put one strike in the money, with its strike (fixed price) just above the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The index trades above the top of the band. Sell at once, whatever you get. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "S1, taken in full. Support lines are where bounces start.",
+  "timeExit": "After 60 minutes if the index is not halfway to S1, and by 3:00 pm. Time value, the melting part of an option's price, takes no tea breaks.",
+  "skip": [
+   "The band is wide. People expect a sideways day.",
+   "Price has crossed the band both ways twice today.",
+   "Yesterday was a short special session or a news shock, so its prices mean little.",
+   "The opening gap already took price past S1."
+  ]
+ },
+ "follows": [
+  "Work out the lines before the market opens",
+  "Act only on a touch and a close",
+  "Take the target without hoping for more"
+ ],
+ "decides": [
+  "How thin a thin band must be",
+  "Whether yesterday was too odd to use"
+ ],
+ "steps": [
+  {
+   "upto": 3,
+   "title": "A gift from yesterday",
+   "text": "The shaded band is worked out from yesterday's prices. Today opened above it, then pink candles fell straight through. So the day leans weak. The real question is what happens when price returns.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 5,
+     "low": 58.7,
+     "high": 60,
+     "tone": "note",
+     "label": "CPR band"
+    }
+   ]
+  },
+  {
+   "upto": 6,
+   "title": "Living below the band",
+   "text": "Candles keep closing under the band. Lower down is a line called S1, the first support, also from yesterday. If we trade, that is where we are headed.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 8,
+     "low": 58.7,
+     "high": 60,
+     "tone": "note",
+     "label": "CPR band"
+    },
+    {
+     "type": "level",
+     "y": 48.7,
+     "from": 0,
+     "to": 8,
+     "tone": "note",
+     "label": "S1"
+    }
+   ]
+  },
+  {
+   "upto": 10,
+   "title": "A knock on the band",
+   "text": "Price climbs back and touches the band, and a pink candle closes below it. The rule buys a put, an option that gains when the market falls, at that close.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 0,
+     "to": 11,
+     "low": 58.7,
+     "high": 60,
+     "tone": "note",
+     "label": "CPR band"
+    },
+    {
+     "type": "point",
+     "at": 9,
+     "y": 56.8,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 13,
+   "title": "Cheap if we are wrong",
+   "text": "We leave if price trades above the band, so its top is our stop. The target is S1, more than twice as far away. Being wrong is meant to be cheap.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60,
+     "from": 9,
+     "to": 15,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 48.7,
+     "from": 9,
+     "to": 15,
+     "tone": "good",
+     "label": "Target S1"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "Touch and bounce",
+   "text": "Price reaches S1 and turns back up, so taking the target mattered. It is only one drawing, though, and ours. Real days often hug the band and go nowhere at all.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60,
+     "from": 9,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 48.7,
+     "from": 9,
+     "to": 22,
+     "tone": "good",
+     "label": "Target S1"
+    },
+    {
+     "type": "point",
+     "at": 17,
+     "y": 48.7,
+     "tone": "good",
+     "label": "Target hit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

@@ -1,0 +1,350 @@
+{
+ "slug": "silver-bullet",
+ "group": "ict",
+ "name": "Silver bullet",
+ "alsoCalled": "ICT silver bullet, kill zone model, one-hour window strategy, time-based FVG entry",
+ "idea": "In one fixed hour, you let price fake a break, then trade the gap it leaves while turning back. ICT (Inner Circle Trader) set those hours in New York time, so we chose an Indian one.",
+ "analogy": "Tatkal booking opens at a fixed minute, so being ready then helps. But set your alarm by a booking counter in New York, and you will be extremely punctual for a train that does not exist.",
+ "why": "Believers say market computers move price at set hours. A simpler reason is that some hours are busier, which is true. But two of the three New York windows open after Indian markets have shut.",
+ "candles": [
+  [
+   50,
+   54,
+   48,
+   53.5
+  ],
+  [
+   53.5,
+   57,
+   52.5,
+   55
+  ],
+  [
+   55,
+   56,
+   50,
+   50.5
+  ],
+  [
+   50.5,
+   51.5,
+   46,
+   46.5
+  ],
+  [
+   46.5,
+   48.5,
+   43,
+   48
+  ],
+  [
+   48,
+   52.5,
+   47,
+   52
+  ],
+  [
+   52,
+   57,
+   51.5,
+   56.5
+  ],
+  [
+   56.5,
+   60,
+   55.5,
+   58
+  ],
+  [
+   58,
+   59,
+   56.5,
+   58.5
+  ],
+  [
+   58.5,
+   61,
+   58,
+   60.5
+  ],
+  [
+   60.5,
+   64,
+   60,
+   61
+  ],
+  [
+   61,
+   61.5,
+   57.5,
+   58
+  ],
+  [
+   58,
+   58.3,
+   51.5,
+   52
+  ],
+  [
+   52,
+   54.5,
+   50.5,
+   51.5
+  ],
+  [
+   51.5,
+   53.5,
+   50.5,
+   53
+  ],
+  [
+   53,
+   55.8,
+   52.5,
+   55.5
+  ],
+  [
+   55.5,
+   56,
+   52,
+   52.5
+  ],
+  [
+   52.5,
+   53.5,
+   51,
+   51.5
+  ],
+  [
+   51.5,
+   52.5,
+   49.5,
+   50
+  ],
+  [
+   50,
+   52,
+   49,
+   51.5
+  ],
+  [
+   51.5,
+   52,
+   48.5,
+   49
+  ],
+  [
+   49,
+   50.5,
+   48,
+   50
+  ],
+  [
+   50,
+   51,
+   48.5,
+   49
+  ],
+  [
+   49,
+   50,
+   47,
+   47.5
+  ],
+  [
+   47.5,
+   49.5,
+   47,
+   49
+  ],
+  [
+   49,
+   50,
+   48,
+   48.5
+  ]
+ ],
+ "fails": [
+  "Copied unchanged, the New York hours point at our lunch, or at a closed market.",
+  "The index drifts your way while time value and charges quietly eat the gain.",
+  "With so many conditions, people relax one each day, until they are trading daily."
+ ],
+ "evidence": "We found no independent evidence that these hours are special, in New York or in India. One person who coded the rules says they are not. Our Indian hour is a guess to be tested.",
+ "emotion": "Five minutes left in the hour, and nothing has qualified. Then a half-made set-up appears, and you take it. You have already sat here all morning, so it would be a pity to waste it.",
+ "quiz": {
+  "q": "ICT's 10 to 11 am window is New York time. When is that in India?",
+  "options": [
+   "10 to 11 am",
+   "Around noon",
+   "In the evening, after Indian markets close"
+  ],
+  "answer": 2,
+  "why": "It is 7:30 to 8:30 pm or 8:30 to 9:30 pm here, depending on the American season. Our indices have gone home."
+ },
+ "short": "One fixed hour a day, one very fussy set-up",
+ "seo": {
+  "title": "ICT Silver Bullet in Indian Time (IST) | Yuktrix",
+  "description": "The silver bullet hours are in New York time. See what they become in IST, the exact rules, and why the right direction at the wrong speed fails."
+ },
+ "plan": {
+  "window": "Our trial window, not ICT's: entries from 10:00 to 11:00 am IST. (ICT's 3 to 4 am New York window is 12:30 to 1:30 pm IST in American summer, 1:30 to 2:30 pm in winter.)",
+  "chart": "The index on 5-minute candles.",
+  "setup": [
+   "Mark the highest and lowest price from 9:15 to 10:00 am.",
+   "Between 10:00 and 11:00 am, price trades above that high, then a candle closes back below it.",
+   "Then a falling gap: third candle's high below first's low, middle body at least 1.5 times the last 10's average.",
+   "The morning low is at least 1.5 times as far from the entry as the stop."
+  ],
+  "entry": "Still inside the window, price climbs into the gap, then a falling candle closes below it. Buy at that close. For calls, flip every rule.",
+  "buy": "A put one strike in the money, so its strike (fixed price) is one step above the index. It moves roughly 60 paise per index point and melts less. Far, cheap strikes need a much bigger move to break even.",
+  "stop": "The index trades above the top of the big falling candle that made the gap. Sell at once. Backstop, our choice: also sell if the premium (the option's price) falls 30% from what you paid.",
+  "target": "The lowest price of the morning, from 9:15 to 10:00 am.",
+  "timeExit": "45 minutes after entry, whatever the price. The whole idea is a quick move, and the option is melting.",
+  "skip": [
+   "No sweep, or no gap, inside the hour. Most days are tradeless, and that is fine.",
+   "The morning range was over twice the normal one (average of the last 10 days).",
+   "It is a Reserve Bank policy day. The announcement lands at 10:00 am, inside the window."
+  ]
+ },
+ "follows": [
+  "Watch the clock without getting bored",
+  "Check every condition before any trade",
+  "Do nothing when the hour passes empty"
+ ],
+ "decides": [
+  "Which hour to trade, after testing it",
+  "Whether so rare a trade is worth your time"
+ ],
+ "steps": [
+  {
+   "upto": 9,
+   "title": "Two lines, one clock",
+   "text": "Blue candles rose, pink ones fell, and we marked the highest and lowest price up to 10:00 am. Now a one-hour clock starts. The trade must happen inside it, or not at all.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60,
+     "from": 7,
+     "to": 11,
+     "tone": "note",
+     "label": "Morning high"
+    },
+    {
+     "type": "level",
+     "y": 43,
+     "from": 4,
+     "to": 11,
+     "tone": "note",
+     "label": "Morning low"
+    }
+   ]
+  },
+  {
+   "upto": 12,
+   "title": "The tempting poke",
+   "text": "Price climbs above the morning high, and buyers celebrate. Then a pink candle closes back below the line, trapping them. This kind of fake-out is called a sweep.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 60,
+     "from": 7,
+     "to": 13,
+     "tone": "note",
+     "label": "Morning high"
+    },
+    {
+     "type": "point",
+     "at": 10,
+     "y": 64,
+     "tone": "bad",
+     "label": "Sweep"
+    }
+   ]
+  },
+  {
+   "upto": 14,
+   "title": "A hole in the chart",
+   "text": "Next comes a big pink candle. The candles on either side of it do not overlap at all, so there is empty space between them. That hole is the gap.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 11,
+     "to": 16,
+     "low": 54.5,
+     "high": 57.5,
+     "tone": "note",
+     "label": "Gap"
+    }
+   ]
+  },
+  {
+   "upto": 17,
+   "title": "In, and turned away",
+   "text": "Price climbs into the gap, then a pink candle closes below it, still inside the hour. The rule buys a put, the option that likes a falling market.",
+   "marks": [
+    {
+     "type": "zone",
+     "from": 11,
+     "to": 18,
+     "low": 54.5,
+     "high": 57.5,
+     "tone": "note",
+     "label": "Gap"
+    },
+    {
+     "type": "point",
+     "at": 16,
+     "y": 52.5,
+     "tone": "good",
+     "label": "Buy trigger"
+    }
+   ]
+  },
+  {
+   "upto": 20,
+   "title": "Stop, target and stopwatch",
+   "text": "We leave if price trades above the top of the big pink candle, so that is our stop. The target is the morning low. And the trade gets 45 minutes, no extra time.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 58.3,
+     "from": 12,
+     "to": 22,
+     "tone": "bad",
+     "label": "Stop"
+    },
+    {
+     "type": "level",
+     "y": 43,
+     "from": 16,
+     "to": 22,
+     "tone": "good",
+     "label": "Target"
+    }
+   ]
+  },
+  {
+   "upto": 26,
+   "title": "Right, but too slow",
+   "text": "Price drifts our way but never arrives, so after 45 minutes the rule leaves. The direction was right, yet the option may have earned little or nothing, because it melts while waiting.",
+   "marks": [
+    {
+     "type": "level",
+     "y": 43,
+     "from": 16,
+     "to": 28,
+     "tone": "good",
+     "label": "Target"
+    },
+    {
+     "type": "point",
+     "at": 25,
+     "y": 48.5,
+     "tone": "note",
+     "label": "Time exit"
+    }
+   ]
+  }
+ ],
+ "lines": []
+}

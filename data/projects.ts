@@ -1,0 +1,47 @@
+import type { ShapeName } from '~/lib/voxels/shapes'
+
+export type Category = 'trade' | 'ai' | 'data' | 'apps'
+export interface Project {
+  slug: string
+  shape: ShapeName
+  cat: Category
+  /** true: we have built it. false: designed and ready to build. */
+  built: boolean
+  name: string
+  line: string
+  problem: string
+  inside: string[]
+  fit: string
+}
+
+export const categories: { id: Category; label: string }[] = [
+  { id: 'trade', label: 'Trading and markets' },
+  { id: 'ai', label: 'AI agents' },
+  { id: 'data', label: 'Data and dashboards' },
+  { id: 'apps', label: 'ERP, CRM and apps' },
+]
+
+export const projects: Project[] = [
+  { slug: 'yuktrix-trading-os', shape: 'helix', cat: 'trade', built: true, name: 'Yuktrix Trading OS', line: 'Build a rule, test it and run it in one place.', problem: 'Charts in one app, rules in a notebook, results in a spreadsheet you last updated in March. Hard to improve what you can’t see together.', inside: ['A visual strategy builder, no code needed', 'More than 125 indicators', 'Backtests, approvals and live positions side by side'], fit: 'active traders and small desks' },
+  { slug: 'whatsapp-sales-agent', shape: 'network', cat: 'ai', built: false, name: 'WhatsApp sales agent', line: 'Answers customers in Tamil or English after the shutter’s down.', problem: 'The customer who messages you at 11 pm is messaging your competitor too.', inside: ['Answers from your own prices and stock', 'Sends quotations and books calls', 'Fetches a person when it isn’t sure'], fit: 'dealers, clinics, schools and real estate' },
+  { slug: 'strategy-autopilot', shape: 'loop', cat: 'trade', built: false, name: 'Strategy autopilot', line: 'Your written plan, carried out through your own broker.', problem: 'Everyone has moved a stop-loss “just this once”. Nobody has ever done it just once.', inside: ['Designed around SEBI’s retail algo rules', 'Paper trading until you trust it', 'Daily loss limits and a kill switch'], fit: 'traders who already have written, tested rules' },
+  { slug: 'owners-dashboard', shape: 'towers', cat: 'data', built: true, name: 'The owner’s dashboard', line: 'Know how the business is doing before you’ve left home.', problem: 'Your ERP knows everything. It just won’t tell you until someone exports it to Excel.', inside: ['Sales, margin and stock by branch', 'Refreshed from Busy through the day', 'Years of old records brought back to life'], fit: 'distributors and multi-branch businesses' },
+  { slug: 'honest-backtester', shape: 'surface', cat: 'trade', built: true, name: 'The honest backtester', line: 'A backtest that remembers brokerage, taxes and stock splits.', problem: 'Most backtests look wonderful because they forget something. This one has an annoyingly good memory.', inside: ['Replays NSE stocks minute by minute', 'Counts charges, slippage and corporate actions', 'Refuses to run when the data has gaps'], fit: 'anyone about to risk real money on an idea' },
+  { slug: 'invoice-reading-agent', shape: 'page', cat: 'ai', built: false, name: 'Invoice-reading agent', line: 'Bills read, checked and entered before lunch.', problem: 'Someone you pay for their judgement is spending every morning typing.', inside: ['Reads PDFs, photos and scans', 'Checks GST numbers and totals', 'Posts to Tally or Busy after approval'], fit: 'accounts teams and CA offices' },
+  { slug: 'collections-tracker', shape: 'funnel', cat: 'data', built: true, name: 'Collections tracker', line: 'Who owes you, for how long, and who to call today.', problem: 'You’ve already earned the money. It’s sitting with customers because nobody’s sure whose turn it is to ask.', inside: ['Dues by age, customer and branch', 'A call list every morning', 'Payment history beside every name'], fit: 'any business that sells on credit' },
+  { slug: 'option-move-analyser', shape: 'candles', cat: 'trade', built: true, name: 'Option move analyser', line: 'What index options really do when the index moves.', problem: 'You waited all morning for the move, it came, and your premium barely noticed. This shows you why.', inside: ['NIFTY and BANK NIFTY, strike by strike', 'Overnight gaps and what they cost', 'Uses data from your own broker account'], fit: 'option buyers and sellers' },
+  { slug: 'ask-your-data', shape: 'sphere', cat: 'ai', built: false, name: 'Ask your data', line: 'Type “which branch slowed down in May?” and get the answer.', problem: 'Every question about your business takes a day, because every question goes through the same person.', inside: ['Plain questions in Tamil or English', 'Answers with the numbers behind them', 'Each person sees only what they should'], fit: 'owners and managers' },
+  { slug: 'field-staff-app', shape: 'phone', cat: 'apps', built: true, name: 'Field staff app', line: 'Know what your field team saw before they get home.', problem: 'The visit goes in a diary. The diary goes in a bag. The office never finds out.', inside: ['Visits, demos and orders from the phone', 'Full customer history on the spot', 'A follow-up list for the office'], fit: 'agri, pharma and FMCG sales teams' },
+  { slug: 'rough-weather-model', shape: 'fan', cat: 'trade', built: false, name: 'Rough-weather model', line: 'An early estimate of calm or stormy markets.', problem: 'A strategy made for calm markets can hand back months of work in one rough week.', inside: ['Trained on volatility, price and options data', 'Tested only on days it has never seen', 'Tells you when it stops being reliable'], fit: 'systematic traders and desks' },
+  { slug: 'demand-forecast', shape: 'wave', cat: 'data', built: false, name: 'Demand forecast', line: 'Buy what will sell. Skip what won’t.', problem: 'Half your cash is gathering dust on a shelf, and the one thing everybody wants ran out on Saturday.', inside: ['Forecasts by item, branch and season', 'Reorder suggestions', 'Tested on your past sales first'], fit: 'retailers, distributors and makers' },
+  { slug: 'losing-trade-filter', shape: 'hill', cat: 'trade', built: true, name: 'Losing-trade filter', line: 'Find the days your strategy should stay home.', problem: 'Many strategies have one kind of day they can’t handle. Until you look for it, it just feels like bad luck.', inside: ['Compares your winners and losers', 'Shows which winners you’d give up', 'Keeps a record of every test'], fit: 'traders with a year of trade history' },
+  { slug: 'erp-that-fits', shape: 'block', cat: 'apps', built: false, name: 'ERP that fits', line: 'Billing, stock and accounts that finally agree.', problem: 'You bought software, then changed how you work to suit it. Half the team still keeps a notebook, just in case.', inside: ['GST-ready billing and purchase', 'Stock across branches and godowns', 'Your old data moved for you'], fit: 'manufacturers and distributors' },
+  { slug: 'market-mood-dashboard', shape: 'wave', cat: 'trade', built: true, name: 'Market mood dashboard', line: 'Rates, flows and the economy, in one morning glance.', problem: 'The news tells you what happened. It rarely tells you what kind of market you’re in.', inside: ['Economic indicators and bond yields', 'Trend and volatility at a glance', 'Forecast models running side by side'], fit: 'traders and research teams' },
+  { slug: 'crm-that-follows-up', shape: 'funnel', cat: 'apps', built: false, name: 'CRM that follows up', line: 'Every enquiry gets its second call, even in a busy week.', problem: 'Everyone in sales thought someone else had called back. The customer worked it out first.', inside: ['Leads from website, WhatsApp and calls', 'Reminders that don’t give up', 'One clear view of what’s likely to close'], fit: 'sales teams of 2 to 50' },
+  { slug: 'filings-assistant', shape: 'page', cat: 'ai', built: false, name: 'Filings assistant', line: 'Ask 300 pages a question. Get the page number too.', problem: 'The one line that matters is on page 214, and you have until market open.', inside: ['Annual reports, offer documents and call transcripts', 'Every answer shows its source', 'Can run privately on your machine'], fit: 'analysts and serious investors' },
+  { slug: 'ipo-and-bond-tracker', shape: 'slabs', cat: 'trade', built: false, name: 'IPO and bond tracker', line: 'Every issue, its documents and its yield on one screen.', problem: 'The issue opened on Wednesday. You heard about it on Friday, from a friend, an hour before it closed.', inside: ['A calendar with short summaries', 'Bond yields compared fairly', 'Alerts when something new opens'], fit: 'investors and wealth offices' },
+  { slug: 'dealer-ordering-app', shape: 'phone', cat: 'apps', built: false, name: 'Dealer ordering app', line: 'Dealers reorder in a few taps, and your phone stays quiet.', problem: 'Half your calls are last week’s order again. The other half are asking where it is.', inside: ['Repeat last week’s order in seconds', 'Live stock, prices and dues', 'Works on slow networks'], fit: 'wholesalers and brands' },
+  { slug: 'portfolio-shock-test', shape: 'sphere', cat: 'trade', built: false, name: 'Portfolio shock test', line: 'What one bad day would do across every account.', problem: 'You know what each position could lose. Do you know what they’d lose together?', inside: ['All your brokers in one view', 'Replay past crashes on today’s holdings', 'A weekly summary of your exposure'], fit: 'investors with more than one account' },
+]
+
+export const findProject = (slug: string) => projects.find((p) => p.slug === slug)

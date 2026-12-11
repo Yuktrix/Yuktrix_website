@@ -1,0 +1,44 @@
+[
+ {
+  "id": "nifty",
+  "name": "Nifty 50",
+  "expiry": "Every Tuesday",
+  "lot": 65,
+  "character": "The broadest and usually the steadiest of the NSE indices, with busy options whose buying and selling prices sit close together, but weekly options melt fast, so slow days hurt."
+ },
+ {
+  "id": "banknifty",
+  "name": "Bank Nifty",
+  "expiry": "Last Tuesday of the month",
+  "lot": 30,
+  "character": "Only bank shares, so one bank's news can move it sharply; with monthly options only, each one costs more but melts more slowly for most of the month."
+ },
+ {
+  "id": "finnifty",
+  "name": "Fin Nifty",
+  "expiry": "Last Tuesday of the month",
+  "lot": 60,
+  "character": "Banks plus lenders and insurers, so it mostly shadows Bank Nifty, with fewer option trades and wider gaps between buying and selling prices."
+ },
+ {
+  "id": "midcap",
+  "name": "Midcap Select",
+  "expiry": "Last Tuesday of the month",
+  "lot": 120,
+  "character": "Made of medium-sized companies, it can run or drop in one direction for longer, but its options trade thinly, so getting out quickly can cost you."
+ },
+ {
+  "id": "sensex",
+  "name": "Sensex",
+  "expiry": "Every Thursday",
+  "lot": 20,
+  "character": "Thirty big companies that move much like the Nifty, with a weekly Thursday expiry that draws heavy last-day option buying and very fast decay."
+ },
+ {
+  "id": "bankex",
+  "name": "Bankex",
+  "expiry": "Last Thursday of the month",
+  "lot": 30,
+  "character": "BSE's bank index, which moves like Bank Nifty, but its options usually trade so little that a fair exit price is the hardest part."
+ }
+]
