@@ -36,7 +36,7 @@ const t = copy.footer, n = copy.nav
 const email = useRuntimeConfig().public.contactEmail
 const groups = [{ label: n.trading, items: trading }, { label: n.software, items: software }]
 const links = [
-  { to: '/projects', label: n.projects }, { to: '/strategies', label: n.strategies }, { to: '/tools', label: n.tools }, { to: '/about', label: n.about },
+  { to: '/assistant', label: n.assistant }, { to: '/projects', label: n.projects }, { to: '/strategies', label: n.strategies }, { to: '/tools', label: n.tools }, { to: '/about', label: n.about },
   { to: '/blog', label: n.blog }, { to: '/faq', label: n.faq }, { to: '/contact', label: n.book },
 ]
 </script>

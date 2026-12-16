@@ -23,7 +23,7 @@
         </div>
 
         <div class="order-5 mt-2 flex sm:mt-4 flex-wrap items-center gap-x-7 gap-y-3">
-          <a href="#calculator" class="btn-go w-full sm:w-auto">{{ words.main }}</a>
+          <a :href="audience === 'trader' ? '#calculator' : '#assistant'" class="btn-go w-full sm:w-auto">{{ words.main }}</a>
           <NuxtLink to="/contact" class="link hidden min-h-[2.75rem] items-center sm:inline-flex">{{ copy.nav.book }}</NuxtLink>
         </div>
         <p class="order-6 mt-4 text-[0.9375rem] leading-snug text-soft lg:max-w-md">{{ ui.hero[audience].note }}</p>

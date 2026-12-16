@@ -23,6 +23,9 @@ export const useAudience = () => useState<'trader' | 'business'>('audience', () 
 export const useRisk = () => useState('risk', () => 2)
 export const useWeeklyHours = () => useState('weekly-hours', () => 16)
 
+/** The sample business shown in the owner's assistant demo */
+export const useBusiness = () => useState('business', () => 'distributors-wholesalers')
+
 /** Link that opens WhatsApp, or "" until a number is set. */
 export const useWhatsapp = () => {
   const number = String(useRuntimeConfig().public.whatsappNumber || '')

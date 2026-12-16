@@ -4,14 +4,14 @@
  */
 export const copy = {
   nav: {
-    services: 'Services', projects: 'Projects', strategies: 'Free strategies', tools: 'Free tools', about: 'About', blog: 'Blog', faq: 'Questions',
+    services: 'Services', assistant: 'Owner’s assistant', projects: 'Projects', strategies: 'Free strategies', tools: 'Free tools', about: 'About', blog: 'Blog', faq: 'Questions',
     book: 'Book a free call', menu: 'Menu', close: 'Close', skip: 'Skip to content',
     trading: 'Trading and markets', software: 'AI, data and software', allServices: 'See all services',
   },
   home: {
     seo: {
       title: 'Yuktrix | Quant research, algo trading, AI and software',
-      description: 'We test and automate trading strategies for Indian markets, and build AI agents, ERP, CRM, dashboards and apps for growing businesses.',
+      description: 'We test and automate trading strategies for Indian markets, and build AI assistants, analytics, ERP, CRM and apps for business owners.',
     },
     switchLabel: 'What brings you here?',
     trader: {
@@ -24,16 +24,16 @@ export const copy = {
     business: {
       tab: 'I run a business',
       title: 'Your business runs on Excel, WhatsApp and one person’s memory.',
-      lead: 'We build ERP, CRM, dashboards, apps and AI agents, so work gets done even when that person is on leave.',
-      main: 'Count my lost hours',
+      lead: 'We connect all of it, then give you one assistant that answers, suggests and, if you allow it, decides. Even when that person is on leave.',
+      main: 'See what it would decide',
       hint: 'Four departments, one system. Nudge them with your cursor.',
     },
     /** Five scenes the 3D object moves through as you scroll */
     chapters: [
       { title: 'First, we try to prove you wrong', body: 'Your idea faces years of rallies, crashes and dull sideways months, with every cost counted. If it breaks, it breaks here, with no money involved.', services: ['quant-research', 'prediction-models', 'backtesting'] },
       { title: 'Then we automate it, minus the nerves', body: 'At 9:16 on a bad morning, everyone wants to improvise. Your system follows the plan through your own broker, with a daily loss limit and an off switch.', services: ['strategy-development', 'algorithmic-trading'] },
-      { title: 'Your 11 pm customer gets an answer', body: 'An AI agent checks the price and the stock, replies in Tamil or English, and sends the quote. When it isn’t sure, it asks a person.', services: ['agentic-ai', 'llm-assistants', 'machine-learning'] },
-      { title: 'One set of numbers. No more arguments.', body: 'Sales, stock, margin and dues, straight from Busy, Tally or Excel. Every report shows the same total, so meetings can be about something else.', services: ['business-intelligence', 'data-engineering'] },
+      { title: 'The small decisions stop waiting for you', body: 'AI agents answer the 11 pm customer, approve the safe order and refill the shelf. When something is large or unclear, they bring it to you.', services: ['decision-intelligence', 'agentic-ai', 'llm-assistants'] },
+      { title: 'One set of numbers. No more arguments.', body: 'Sales, stock, margin and dues, straight from Busy, Tally or Excel. Every report shows the same total, so meetings can be about what to do next.', services: ['business-intelligence', 'analytics', 'machine-learning', 'data-engineering'] },
       { title: 'Sales, stock and accounts, finally talking', body: 'ERP, CRM and apps shaped around how your people already work, on the phones they already carry.', services: ['erp', 'crm', 'web-mobile-apps'] },
     ],
     stress: {
@@ -46,7 +46,7 @@ export const copy = {
       lead: 'Three small working models of things we build. The data is made up. The buttons are real.',
     },
     work: {
-      title: 'One of these twenty is probably yours', all: 'See all 20 projects',
+      title: 'One of these is probably yours', all: 'See all {n} projects',
       lead: 'Some are already built. The rest are designed, and waiting for someone to say “that’s us”.',
     },
     process: {
@@ -117,13 +117,13 @@ export const copy = {
     cta: 'Build one for me',
   },
   services: {
-    seo: { title: 'Algo trading, AI and software services | Yuktrix', description: 'Quant research, backtesting, trading automation, AI agents, machine learning, dashboards, ERP, CRM and app development from Yuktrix.' },
+    seo: { title: 'Algo trading, AI and software services | Yuktrix', description: 'Quant research, backtesting, trading automation, AI agents, decision intelligence, analytics, ERP, CRM and app development from Yuktrix.' },
     title: 'Trading systems and business software, tested until they behave',
     lead: 'In the market, a wrong number costs you the same afternoon. That made us careful people, and the habit follows us into everything we build.',
     gets: 'What you get', first: 'Where we start', faqs: 'Good questions', related: 'What this can look like', next: 'Also worth a look', ask: 'Ask us about this',
   },
   projects: {
-    seo: { title: 'Trading, AI, ERP and CRM projects | Yuktrix', description: 'Twenty trading tools, AI agents, dashboards, ERP, CRM and apps. Some already built, the rest ready to build for your business.' },
+    seo: { title: 'Trading, AI, ERP and CRM projects | Yuktrix', description: 'Trading tools, AI agents, dashboards, ERP, CRM and apps. Some already built, the rest ready to build for your business.' },
     title: 'Start with a problem you recognise',
     lead: 'Each of these began as a small daily headache. Find yours, and let’s talk about making it stop.',
     all: 'Everything', built: 'Built', ready: 'Ready to build', problem: 'The problem', inside: 'What’s inside', fit: 'Best for', back: 'All projects', more: 'More like this',
@@ -147,7 +147,7 @@ export const copy = {
     seo: { title: 'Questions and answers | Yuktrix', description: 'What Yuktrix does, what it costs, who owns the code, how your data is handled, and why we don’t give trading tips.' },
     title: 'Fair questions, straight answers',
     items: [
-      { q: 'What does Yuktrix do?', a: 'Two things. We research, test and automate trading strategies for Indian markets. And we build AI agents, ERP, CRM, dashboards and apps for businesses.' },
+      { q: 'What does Yuktrix do?', a: 'Two things. We research, test and automate trading strategies for Indian markets. And we build AI assistants, analytics, ERP, CRM and apps for businesses.' },
       { q: 'Do you give trading tips or signals?', a: 'No. We build tools around your own rules. What to trade, and when, is always your decision.' },
       { q: 'Are you registered with SEBI?', a: 'No, Yuktrix is not registered with SEBI. Our founder is a NISM Certified Research Analyst, which is a certification for an individual and not a SEBI registration. We provide software, analytics and education, and we don’t give investment advice.' },
       { q: 'What happens on the free call?', a: 'You tell us what’s wrong, in plain words, for about 15 minutes. If we can help, you get a plan and a price in writing. If we can’t, we’ll tell you that instead.' },
@@ -160,6 +160,7 @@ export const copy = {
       { q: 'Will an AI agent replace my staff?', a: 'That isn’t what we build them for. The agent takes the typing and the repeat questions. Your people keep the judgement, and the customers who want to speak to a human.' },
       { q: 'We’re a small business. Is this for us?', a: 'Probably. Most of our ideas begin with one person doing one boring job every day. If software won’t pay for itself, we’ll tell you.' },
       { q: 'Do you work in Tamil?', a: 'Yes. We can talk in Tamil or English, and build screens in both.' },
+      { q: 'Can AI make decisions for my business?', a: 'Small, routine ones, yes, if you allow it. You set a rupee limit, and anything above it comes to you. Complaints, staff matters and contracts always go to a person.' },
     ],
   },
   blog: {
@@ -171,7 +172,7 @@ export const copy = {
     pageTitle: 'Tell us what’s annoying you', seo: { title: 'Book a free call | Yuktrix', description: 'A strategy to test, or a job you’re tired of doing by hand? Tell us what you need and book a free 15-minute call with Yuktrix.' },
     whatsapp: 'Prefer to chat? Message us on WhatsApp', email: 'Prefer email? Write to {email}',
     needTitle: 'What do you need?',
-    needs: ['Test a trading idea', 'Automate my trading', 'An AI agent', 'A dashboard', 'ERP or CRM', 'A website or app', 'Something else'],
+    needs: ['Test a trading idea', 'Automate my trading', 'An owner’s assistant', 'An AI agent', 'A dashboard', 'ERP or CRM', 'A website or app', 'Something else'],
     stageTitle: 'Where are you now?',
     stages: ['Just exploring', 'I know what I want', 'I need it soon'],
     detailsTitle: 'Where should we reach you?',

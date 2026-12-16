@@ -1,7 +1,7 @@
 <template>
   <header class="on-light sticky top-0 z-50 transition-transform duration-300" :class="hidden && !menu && !sheet ? '-translate-y-full' : ''" @keydown.esc="closeAll">
     <div class="border-b bg-page transition-colors" :class="scrolled || menu ? 'border-line' : 'border-transparent'">
-      <div class="wrap flex h-16 items-center gap-8 lg:h-[4.75rem]">
+      <div class="wrap flex h-16 items-center gap-5 xl:gap-8 lg:h-[4.75rem]">
         <NuxtLink to="/" class="mr-auto flex min-h-[2.75rem] items-center gap-3" aria-label="Yuktrix, home">
           <span class="grid h-10 w-10 place-items-center rounded-[10px] bg-night"><img src="/logo-mark.png" alt="" width="32" height="32" class="h-8 w-8 object-contain"></span>
           <span class="wide text-xl font-semibold tracking-tight">Yuktrix</span>
@@ -20,7 +20,7 @@
                     <p class="mb-2 px-3 font-semibold">{{ g.label }}</p>
                     <NuxtLink v-for="s in g.items" :key="s.slug" :to="`/services/${s.slug}`" class="block rounded-xl px-3 py-2 transition-colors hover:bg-tint focus-visible:bg-tint" @mouseenter="shape = s.shape" @focus="shape = s.shape">
                       <span class="block font-semibold">{{ s.name }}</span>
-                      <span class="block text-[0.9375rem] leading-snug text-soft">{{ s.short }}</span>
+                      <span class="more block text-[0.9375rem] leading-snug text-soft">{{ s.short }}</span>
                     </NuxtLink>
                   </div>
                   <div class="on-dark flex flex-col rounded-panel p-2">
@@ -31,12 +31,13 @@
               </div>
             </Transition>
           </div>
+          <NuxtLink to="/assistant" class="nav-item">{{ t.assistant }}</NuxtLink>
           <NuxtLink to="/projects" class="nav-item">{{ t.projects }}</NuxtLink>
           <NuxtLink to="/strategies" class="nav-item">{{ t.strategies }}</NuxtLink>
           <NuxtLink to="/tools" class="nav-item">{{ t.tools }}</NuxtLink>
-          <NuxtLink to="/about" class="nav-item">{{ t.about }}</NuxtLink>
+          <NuxtLink to="/about" class="nav-item max-xl:!hidden">{{ t.about }}</NuxtLink>
         </nav>
-        <NuxtLink to="/contact" class="btn-go hidden !min-h-[2.75rem] lg:inline-flex">{{ t.book }}</NuxtLink>
+        <NuxtLink to="/contact" class="btn-go hidden !min-h-[2.75rem] whitespace-nowrap lg:inline-flex">{{ t.book }}</NuxtLink>
         <button ref="sheetButton" type="button" class="min-h-[2.75rem] px-2 font-semibold lg:hidden" :aria-expanded="sheet" aria-controls="phone-menu" @click="sheet = true">{{ t.menu }}</button>
       </div>
     </div>
@@ -75,7 +76,7 @@ import type { ShapeName } from '~/lib/voxels/shapes'
 const t = copy.nav
 const groups = [{ label: t.trading, items: trading }, { label: t.software, items: software }]
 const links = [
-  { to: '/services', label: t.allServices }, { to: '/projects', label: t.projects }, { to: '/strategies', label: t.strategies }, { to: '/tools', label: t.tools },
+  { to: '/assistant', label: t.assistant }, { to: '/services', label: t.allServices }, { to: '/projects', label: t.projects }, { to: '/strategies', label: t.strategies }, { to: '/tools', label: t.tools },
   { to: '/about', label: t.about }, { to: '/blog', label: t.blog }, { to: '/faq', label: t.faq },
 ]
 const menu = ref(false), sheet = ref(false), scrolled = ref(false), hidden = ref(false)
@@ -116,7 +117,9 @@ onBeforeUnmount(() => { window.removeEventListener('scroll', onScroll); document
 </script>
 
 <style scoped>
-.nav-item { @apply inline-flex min-h-[2.75rem] items-center rounded-xl px-3.5 font-semibold transition-colors hover:bg-tint; }
+.nav-item { @apply inline-flex min-h-[2.75rem] items-center whitespace-nowrap rounded-xl px-2.5 font-semibold transition-colors hover:bg-tint xl:px-3.5; }
+/* Names only, when the screen can't hold ten descriptions */
+@media (max-width: 1279px), (max-height: 839px) { .more { display: none; } }
 .nav-item.router-link-active { @apply text-iris; }
 .drop-enter-active, .drop-leave-active { transition: opacity 0.18s ease, transform 0.22s cubic-bezier(.2,.8,.2,1); }
 .drop-enter-from, .drop-leave-to { opacity: 0; transform: translateY(-6px); }

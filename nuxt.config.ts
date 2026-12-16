@@ -46,6 +46,7 @@ export default defineNuxtConfig({
   routeRules: {
     // Addresses from the previous site
     '/demo': { redirect: { to: '/contact', statusCode: 301 } },
+    '/business': { redirect: { to: '/assistant', statusCode: 301 } },
     '/case-studies': { redirect: { to: '/projects', statusCode: 301 } },
   },
   nitro: { prerender: { crawlLinks: true, routes: ['/'] } },

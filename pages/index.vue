@@ -2,6 +2,13 @@
   <div>
     <HomeHero />
 
+    <section v-if="!trader" id="assistant" class="screen max-lg:py-16">
+      <div class="wrap flex flex-col">
+        <OwnerDesk class="lg:flex-1" />
+        <p class="mt-4 lg:mt-1"><NuxtLink to="/assistant" class="link inline-flex min-h-[2.75rem] items-center">{{ owner.page.all }}</NuxtLink></p>
+      </div>
+    </section>
+
     <section id="calculator" class="screen max-lg:py-16">
       <div class="wrap flex flex-col">
         <h2 class="order-1">{{ trader ? t.stress.title : t.stress.titleBusiness }}</h2>
@@ -48,7 +55,7 @@
             <h2 class="max-w-2xl">{{ t.work.title }}</h2>
             <p class="lead mt-4 text-soft">{{ t.work.lead }}</p>
           </div>
-          <NuxtLink to="/projects" class="btn-line">{{ t.work.all }}</NuxtLink>
+          <NuxtLink to="/projects" class="btn-line">{{ fill(t.work.all, { n: projects.length }) }}</NuxtLink>
         </div>
         <div class="-mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-3">
           <ProjectCard v-for="p in picks" :key="p.slug" :project="p" on-tint class="w-[78vw] shrink-0 snap-start sm:w-auto" />
@@ -61,12 +68,14 @@
 </template>
 
 <script setup lang="ts">
-import { copy } from '~/data/copy'
+import { copy, fill } from '~/data/copy'
 import { ui } from '~/data/copy-ui'
+import { owner } from '~/data/businesses'
 import { projects } from '~/data/projects'
 import { useAudience } from '~/composables/useLead'
 import { useSeo } from '~/composables/useSeo'
 import DemoStudio from '~/components/demos/DemoStudio.vue'
+import OwnerDesk from '~/components/owner/OwnerDesk.vue'
 import HomeChapters from '~/components/home/HomeChapters.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
 
@@ -78,7 +87,7 @@ const trader = computed(() => audience.value === 'trader')
 
 const picks = computed(() => (trader.value
   ? ['yuktrix-trading-os', 'honest-backtester', 'option-move-analyser', 'losing-trade-filter', 'market-mood-dashboard', 'strategy-autopilot']
-  : ['owners-dashboard', 'collections-tracker', 'field-staff-app', 'whatsapp-sales-agent', 'invoice-reading-agent', 'erp-that-fits']
+  : ['reorder-agent', 'cash-warning', 'morning-brief', 'owners-dashboard', 'leak-finder', 'erp-that-fits']
 ).map((slug) => projects.find((p) => p.slug === slug)!))
-const faqs = computed(() => (trader.value ? [1, 2, 6, 7] : [4, 9, 5, 11]).map((i) => copy.faq.items[i]!))
+const faqs = computed(() => (trader.value ? [1, 2, 6, 7] : [13, 9, 4, 11]).map((i) => copy.faq.items[i]!))
 </script>
